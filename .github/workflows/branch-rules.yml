@@ -1,0 +1,29 @@
+name: Branch rules
+
+# main only takes work that has already been through staging. A pull request
+# into main from any other branch fails this check: change its base branch to
+# staging instead (see CONTRIBUTING.md).
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize, edited]
+
+permissions: {}
+
+jobs:
+  from-staging:
+    name: Into main only from staging
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the source branch
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          THIS_REPO: ${{ github.repository }}
+        run: |
+          if [ "$HEAD_REF" = "staging" ] && [ "$HEAD_REPO" = "$THIS_REPO" ]; then
+            echo "Coming from staging: fine."
+          else
+            echo "::error::Pull requests into main must come from this repository's staging branch. Change the base branch to staging."
+            exit 1
+          fi
