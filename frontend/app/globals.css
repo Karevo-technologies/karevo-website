@@ -1,0 +1,670 @@
+@import "tailwindcss";
+
+/* Karevo design system v1 (29 December 2026). Every value below comes from
+   the design kit's tokens. Build with the role names (surface, ink, action,
+   accent...), not the raw brand colours: the roles switch in the dark theme.
+   The theme is set with data-theme="light" | "dark" on <html>. */
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --plum-900: #530a39;
+  --wine-700: #a72c4c;
+  --rose-600: #c33850;
+  --coral-500: #e64558;
+  --plum-950: #2a051d;
+  --plum-800: #6d1749;
+  --rose-300: #f39aa7;
+  --rose-100: #f8e1e6;
+  --rose-50: #fcf3f5;
+  --surface: #ffffff;
+  --surface-tint: var(--rose-50);
+  --surface-app: #faf6f8;
+  --surface-card: #ffffff;
+  --surface-muted: #f5f0f2;
+  --icon-ground: var(--rose-100);
+  --line: #e9dfe4;
+  --line-strong: #8e7a85;
+  --halo: #f8f3f5;
+  --ink: #1d0a15;
+  --ink-muted: #5f4f59;
+  --hero-from: var(--plum-900);
+  --hero-to: var(--wine-700);
+  --on-hero: #ffffff;
+  --on-hero-muted: #f8dfe5;
+  --pill-on-hero: var(--plum-950);
+  --action: var(--plum-900);
+  --action-hover: var(--plum-800);
+  --on-action: #ffffff;
+  --accent: var(--rose-600);
+  --footer-ground: var(--plum-950);
+  --focus-ring: var(--plum-900);
+  --tint-rose: #fdeaee;
+  --tint-peach: #fdeee5;
+  --tint-plum: #f5e9f0;
+  --tint-sand: #faf2e4;
+  --scene-rose: #ffc0cc;
+  --scene-peach: #ffd3b8;
+  --scene-plum: #6d2650;
+  --scene-sand: #fbe6c2;
+  --success: #13784a;
+  --success-soft: #e6f4ec;
+  --warning: #8a5300;
+  --warning-soft: #fdf1dc;
+  --danger: #a83200;
+  --danger-soft: #fdebe1;
+  --info: #1d5fa8;
+  --info-soft: #e7f0fa;
+  --kv-shadow-float: 0 12px 32px rgba(83, 10, 57, 0.12);
+
+  /* Timing, from the motion guide (30 December 2026). */
+  --time-fast: 120ms;
+  --time-base: 240ms;
+  --time-slow: 600ms;
+  --time-room: 160ms;
+  --time-clear: 320ms;
+  --time-build: 700ms;
+  --time-count: 2000ms;
+  --time-float: 4000ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in: cubic-bezier(0.6, 0, 0.9, 0.4);
+  --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --surface: #171014;
+  --surface-tint: #1e151a;
+  --surface-app: #110b0e;
+  --surface-card: #251a20;
+  --surface-muted: #30232a;
+  --icon-ground: #47202f;
+  --line: #3d2d35;
+  --line-strong: #8f7a85;
+  --halo: #1f161b;
+  --ink: #ffffff;
+  --ink-muted: #c3b3bc;
+  --hero-from: var(--plum-950);
+  --hero-to: var(--plum-900);
+  --pill-on-hero: var(--plum-800);
+  --action: var(--rose-600);
+  --action-hover: var(--wine-700);
+  --accent: var(--rose-300);
+  --footer-ground: #0f060b;
+  --focus-ring: var(--rose-300);
+  --tint-rose: #3a1824;
+  --tint-peach: #3a2218;
+  --tint-plum: #351a2d;
+  --tint-sand: #332817;
+  --success: #3fcf86;
+  --success-soft: #0f2a1c;
+  --warning: #f0b44c;
+  --warning-soft: #2e210c;
+  --danger: #ff9466;
+  --danger-soft: #341a0e;
+  --info: #7db4f0;
+  --info-soft: #10233a;
+  --kv-shadow-float: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+
+/* Phones below 800px get the one-column layouts the guide asks for. */
+@theme {
+  --breakpoint-md: 50rem;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 32px;
+  --ease-kv: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-kv-loop: cubic-bezier(0.45, 0, 0.55, 1);
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-inter), system-ui, sans-serif;
+  --shadow-float: var(--kv-shadow-float);
+
+  --color-plum-950: var(--plum-950);
+  --color-plum-900: var(--plum-900);
+  --color-plum-800: var(--plum-800);
+  --color-wine-700: var(--wine-700);
+  --color-rose-600: var(--rose-600);
+  --color-rose-300: var(--rose-300);
+  --color-rose-100: var(--rose-100);
+  --color-rose-50: var(--rose-50);
+  --color-coral-500: var(--coral-500);
+  --color-surface: var(--surface);
+  --color-surface-tint: var(--surface-tint);
+  --color-surface-app: var(--surface-app);
+  --color-surface-card: var(--surface-card);
+  --color-surface-muted: var(--surface-muted);
+  --color-icon-ground: var(--icon-ground);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-halo: var(--halo);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-hero-from: var(--hero-from);
+  --color-hero-to: var(--hero-to);
+  --color-on-hero: var(--on-hero);
+  --color-on-hero-muted: var(--on-hero-muted);
+  --color-pill-on-hero: var(--pill-on-hero);
+  --color-action: var(--action);
+  --color-action-hover: var(--action-hover);
+  --color-on-action: var(--on-action);
+  --color-accent: var(--accent);
+  --color-footer-ground: var(--footer-ground);
+  --color-focus-ring: var(--focus-ring);
+  --color-tint-rose: var(--tint-rose);
+  --color-tint-peach: var(--tint-peach);
+  --color-tint-plum: var(--tint-plum);
+  --color-tint-sand: var(--tint-sand);
+  --color-scene-rose: var(--scene-rose);
+  --color-scene-peach: var(--scene-peach);
+  --color-scene-plum: var(--scene-plum);
+  --color-scene-sand: var(--scene-sand);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+}
+
+/* Type styles from the kit, named after its tokens. */
+@utility type-hero {
+  font: 700 60px/72px var(--font-display);
+}
+@utility type-hero-sm {
+  font: 700 40px/48px var(--font-display);
+}
+@utility type-h1 {
+  font: 700 48px/54px var(--font-display);
+  letter-spacing: -0.025em;
+}
+@utility type-h2 {
+  font: 700 36px/44px var(--font-display);
+  letter-spacing: -0.02em;
+}
+@utility type-h3 {
+  font: 700 24px/32px var(--font-display);
+  letter-spacing: -0.01em;
+}
+@utility type-card-title {
+  font: 700 16px/24px var(--font-display);
+}
+@utility type-figure {
+  font: 700 32px/40px var(--font-display);
+  letter-spacing: -0.02em;
+}
+@utility type-lead {
+  font: 400 20px/32px var(--font-sans);
+}
+@utility type-lead-sm {
+  font: 400 18px/29px var(--font-sans);
+}
+@utility type-body {
+  font: 400 16px/26px var(--font-sans);
+}
+@utility type-body-sm {
+  font: 400 14px/22px var(--font-sans);
+}
+@utility type-label {
+  font: 600 18px/24px var(--font-sans);
+}
+@utility type-label-sm {
+  font: 600 14px/20px var(--font-sans);
+}
+@utility type-micro {
+  font: 500 12px/16px var(--font-sans);
+}
+@utility type-nav {
+  font: 500 16px/24px var(--font-sans);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 24px;
+  }
+  body {
+    background: var(--surface);
+    color: var(--ink);
+    font: 400 16px/26px var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+  /* On the gradient and the footer the focus ring is white. */
+  .on-hero :focus-visible {
+    outline-color: var(--on-hero);
+  }
+  ::selection {
+    background: var(--rose-100);
+    color: var(--plum-950);
+  }
+}
+
+/* Floating 3D objects: each drifts 20px and turns 10 degrees, forever. */
+@keyframes kv-float {
+  from {
+    transform: translateY(-10px) rotate(-5deg);
+  }
+  to {
+    transform: translateY(10px) rotate(5deg);
+  }
+}
+.kv-float {
+  animation: kv-float 4s var(--ease-kv-loop) infinite alternate;
+}
+.kv-float-b {
+  animation-duration: 5.2s;
+  animation-delay: -1.6s;
+}
+.kv-float-c {
+  animation-duration: 4.6s;
+  animation-delay: -3s;
+}
+
+/* Logos: plum on light surfaces, white in the dark theme. */
+.logo-white {
+  display: none;
+}
+[data-theme="dark"] .logo-plum {
+  display: none;
+}
+[data-theme="dark"] .logo-white {
+  display: block;
+}
+
+/* Keyboard focus never lands on something still fading in: whatever holds
+   the focus shows at once. */
+[data-reveal]:focus-within {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+}
+
+/* The loading screen (components/curtain.tsx): plum with the Karevo symbol.
+   A script slides it up like a blind as soon as the page is ready; the CSS
+   does it at 900ms by itself in case scripts fail. */
+#kv-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--plum-900);
+  pointer-events: none;
+  animation: kv-curtain-up 560ms var(--ease-in-out) 900ms forwards;
+}
+#kv-curtain.is-up {
+  animation: kv-curtain-lift 560ms var(--ease-in-out) forwards;
+}
+.kv-curtain-mark {
+  width: 56px;
+  height: auto;
+  animation: kv-mark-in 360ms var(--ease-out) both;
+}
+#kv-curtain.is-up .kv-curtain-mark {
+  animation: kv-mark-out 240ms var(--ease-in) forwards;
+}
+@keyframes kv-curtain-up {
+  to {
+    transform: translateY(-100%);
+    visibility: hidden;
+  }
+}
+@keyframes kv-curtain-lift {
+  to {
+    transform: translateY(-100%);
+    visibility: hidden;
+  }
+}
+@keyframes kv-mark-in {
+  from {
+    opacity: 0;
+    transform: scale(0.84);
+  }
+}
+@keyframes kv-mark-out {
+  to {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.92);
+  }
+}
+.kv-seen #kv-curtain {
+  display: none;
+}
+
+/* Scenes (components/scene.tsx). Each piece is a see-through layer. Until
+   the scene is built it waits as a muted tile; .is-built washes the colour
+   in, lifts the platform, settles the main object from above and swings the
+   small ones in around it. Then the main object bobs and the small ones
+   sway. Taking .is-built away runs it backwards, quicker. */
+.kv-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--surface-muted);
+  opacity: 0.82;
+  transition: opacity 260ms linear 80ms;
+}
+.kv-stage.is-built::after {
+  opacity: 0;
+  transition: opacity 420ms linear;
+}
+.kv-piece {
+  opacity: 0;
+  transform-origin: var(--origin, 50% 50%);
+  transition:
+    transform 260ms var(--ease-in),
+    opacity 180ms linear;
+}
+.kv-piece-stage {
+  transform: translateY(16%) scale(0.9);
+}
+.kv-piece-main {
+  transform: translateY(-20%) scale(0.84);
+}
+.kv-piece-help {
+  transform-origin: var(--orbit, 50% 50%);
+  transform: rotate(-32deg) scale(0.6);
+}
+.kv-piece-help-2 {
+  transform: rotate(32deg) scale(0.6);
+}
+.is-built .kv-piece {
+  opacity: 1;
+  transform: none;
+  transition:
+    transform 680ms var(--ease-out),
+    opacity 260ms linear;
+}
+.is-built .kv-piece-stage {
+  transition-delay: 120ms;
+}
+.is-built .kv-piece-main {
+  transition-delay: 260ms;
+  animation: kv-bob 3800ms var(--ease-in-out) 960ms infinite alternate;
+}
+.is-built .kv-piece-help {
+  transition-delay: 420ms;
+  animation: kv-sway 5600ms var(--ease-in-out) 1120ms infinite alternate;
+}
+.is-built .kv-piece-help-2 {
+  transition-delay: 500ms;
+  animation-duration: 4800ms;
+  animation-delay: 1200ms;
+}
+@keyframes kv-bob {
+  to {
+    transform: translateY(-2.2%);
+  }
+}
+@keyframes kv-sway {
+  to {
+    transform: rotate(4deg);
+  }
+}
+
+/* The record thread (components/home/how-it-works.tsx). The script sets the
+   line's length and the record's place from the scroll, and lights each
+   marker as the line reaches it. */
+.kv-thread {
+  transform: scaleY(0);
+  will-change: transform;
+}
+.kv-bead {
+  will-change: transform;
+}
+.kv-node {
+  transition:
+    background-color var(--time-base) var(--ease-out),
+    border-color var(--time-base) var(--ease-out),
+    color var(--time-base) var(--ease-out);
+}
+.kv-node.is-on {
+  background: var(--action);
+  border-color: var(--action);
+  color: var(--on-action);
+}
+.kv-node::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  border: 2px solid var(--action);
+  opacity: 0;
+  pointer-events: none;
+}
+.kv-node.is-on::after {
+  animation: kv-ping 700ms var(--ease-out);
+}
+@keyframes kv-ping {
+  from {
+    opacity: 0.6;
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.1);
+  }
+}
+
+/* The hero phone's little story (components/home/phone-mock.tsx). */
+.kv-toast {
+  opacity: 0;
+  transform: translateY(-140%);
+  transition:
+    transform 320ms var(--ease-in),
+    opacity 200ms linear 120ms;
+}
+.kv-toast.is-in {
+  opacity: 1;
+  transform: none;
+  transition:
+    transform 520ms var(--ease-out),
+    opacity 160ms linear;
+}
+.kv-records {
+  transform: translateY(-64px);
+}
+.kv-records.is-new {
+  transform: none;
+  transition: transform 620ms var(--ease-out);
+}
+.kv-swap {
+  animation: kv-swap 320ms var(--ease-out) both;
+}
+@keyframes kv-swap {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.kv-tap {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  border-radius: 999px;
+  background: var(--accent);
+  pointer-events: none;
+  animation: kv-tap 520ms var(--ease-out) forwards;
+}
+@keyframes kv-tap {
+  from {
+    opacity: 0.35;
+    transform: scale(0.3);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.4);
+  }
+}
+
+/* Checking in (components/home/check-in.tsx): a light passes over the visit
+   QR, the code is used up, and the front desk card starts the visit. */
+.kv-scanline {
+  position: absolute;
+  inset-inline: 0;
+  top: -36px;
+  height: 36px;
+  background: linear-gradient(to bottom, transparent, color-mix(in oklab, var(--accent) 45%, transparent));
+  border-bottom: 2px solid var(--accent);
+  opacity: 0;
+  pointer-events: none;
+}
+.kv-qr.is-scanning .kv-scanline {
+  animation: kv-scan 1000ms var(--ease-in-out) forwards;
+}
+@keyframes kv-scan {
+  0% {
+    opacity: 0;
+  }
+  12%,
+  88% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(224px);
+  }
+}
+.kv-qr-code {
+  transition: opacity 320ms linear;
+}
+.kv-qr.is-used .kv-qr-code {
+  opacity: 0.22;
+}
+.kv-qr-done {
+  opacity: 0;
+  transform: scale(0.7);
+  transition:
+    opacity 200ms linear,
+    transform 420ms var(--ease-out);
+}
+.kv-qr.is-used .kv-qr-done {
+  opacity: 1;
+  transform: none;
+}
+.kv-desk-wait {
+  transition: opacity 160ms linear;
+}
+.kv-desk.is-done .kv-desk-wait {
+  opacity: 0;
+}
+.kv-desk-done {
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 240ms linear,
+    transform 460ms var(--ease-out);
+}
+.kv-desk.is-done .kv-desk-done {
+  opacity: 1;
+  transform: none;
+  transition-delay: 160ms;
+}
+.kv-desk::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 2px var(--success);
+  opacity: 0;
+  pointer-events: none;
+}
+.kv-desk.is-done::after {
+  animation: kv-desk-ping 900ms var(--ease-out);
+}
+@keyframes kv-desk-ping {
+  from {
+    opacity: 0.9;
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+}
+
+/* Tinted cards (components/tint-cards.tsx). On phones they pin one over
+   another; each card's object swings in as the card arrives, then drifts. */
+.kv-stack-card {
+  transform-origin: 50% 0;
+}
+.kv-stack-art {
+  opacity: 0;
+  transform: translateY(14px) rotate(-14deg) scale(0.7);
+  transition:
+    opacity 260ms linear,
+    transform 720ms var(--ease-out);
+}
+.is-in .kv-stack-art {
+  opacity: 1;
+  transform: none;
+  animation: kv-drift 4400ms var(--ease-in-out) 800ms infinite alternate;
+}
+@keyframes kv-drift {
+  to {
+    transform: translateY(-8px) rotate(4deg);
+  }
+}
+@media (width < 50rem) and (prefers-reduced-motion: no-preference) {
+  .kv-stack-item {
+    position: sticky;
+  }
+}
+
+/* With less motion asked for, nothing floats, loops or rises, and every
+   scene, thread and card is shown complete. */
+@media (prefers-reduced-motion: reduce) {
+  #kv-curtain {
+    display: none;
+  }
+  .kv-piece,
+  .kv-stack-art {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+  .kv-stage::after {
+    opacity: 0 !important;
+  }
+  .kv-thread {
+    transform: none !important;
+  }
+  .kv-bead {
+    display: none;
+  }
+  .kv-node::after,
+  .kv-desk::after,
+  .kv-float {
+    animation: none !important;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}
