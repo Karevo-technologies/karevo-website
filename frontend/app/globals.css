@@ -463,60 +463,6 @@
   }
 }
 
-/* The hero phone's little story (components/home/phone-mock.tsx). */
-.kv-toast {
-  opacity: 0;
-  transform: translateY(-140%);
-  transition:
-    transform 320ms var(--ease-in),
-    opacity 200ms linear 120ms;
-}
-.kv-toast.is-in {
-  opacity: 1;
-  transform: none;
-  transition:
-    transform 520ms var(--ease-out),
-    opacity 160ms linear;
-}
-.kv-records {
-  transform: translateY(-64px);
-}
-.kv-records.is-new {
-  transform: none;
-  transition: transform 620ms var(--ease-out);
-}
-.kv-swap {
-  animation: kv-swap 320ms var(--ease-out) both;
-}
-@keyframes kv-swap {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-}
-.kv-tap {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 44px;
-  height: 44px;
-  margin: -22px 0 0 -22px;
-  border-radius: 999px;
-  background: var(--accent);
-  pointer-events: none;
-  animation: kv-tap 520ms var(--ease-out) forwards;
-}
-@keyframes kv-tap {
-  from {
-    opacity: 0.35;
-    transform: scale(0.3);
-  }
-  to {
-    opacity: 0;
-    transform: scale(1.4);
-  }
-}
-
 /* Checking in (components/home/check-in.tsx): a light passes over the visit
    QR, the code is used up, and the front desk card starts the visit. */
 .kv-scanline {
@@ -535,6 +481,7 @@
 @keyframes kv-scan {
   0% {
     opacity: 0;
+    top: -36px;
   }
   12%,
   88% {
@@ -542,14 +489,16 @@
   }
   100% {
     opacity: 0;
-    transform: translateY(224px);
+    top: 100%;
   }
 }
+/* A white layer over the QR in the screenshot: clear at first, then it fades the used code. */
 .kv-qr-code {
+  opacity: 0;
   transition: opacity 320ms linear;
 }
 .kv-qr.is-used .kv-qr-code {
-  opacity: 0.22;
+  opacity: 0.78;
 }
 .kv-qr-done {
   opacity: 0;
