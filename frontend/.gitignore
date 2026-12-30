@@ -1,26 +1,30 @@
-# Logs
-logs
-*.log
+# dependencies
+/node_modules
+
+# next.js
+/.next/
+/out/
+
+# production builds (dist/ is left over from the old Vite site)
+/build
+/dist
+
+# misc
+.DS_Store
+*.pem
+
+# debug
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
-*.local
+# env files: real values live in Vercel. .env.example is the template.
+.env*
+!.env.example
 
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-.idea
-.DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
+# vercel
+.vercel
 
-.env
+# typescript
+*.tsbuildinfo
+next-env.d.ts
