@@ -1,7 +1,7 @@
 # Karevo website
 
 The public website at www.karevo.id. Built with Next.js (App Router),
-Tailwind CSS 4, Motion and Lenis, following the Karevo design system (version 1)
+Tailwind CSS 4, Motion, Lenis and Hugeicons, following the Karevo design system (version 1)
 and the principles of the Karevo motion guide.
 
 ## Run it locally
@@ -21,7 +21,7 @@ Settings live in `.env.local`; see `.env.example` for what each one does.
 | --- | --- |
 | `app/` | One folder per page, plus the contact form route (`app/api/contact`), icons, link preview, sitemap and robots |
 | `app/globals.css` | Colours, type sizes, radii and motion settings from the design system, for light and dark |
-| `components/` | Shared pieces: header, footer, buttons, rise-in animation, loading screen, smooth scroll, 3D scenes, count-up, feature tiles, questions list, call to action |
+| `components/` | Shared pieces: header, footer, icons (`icons.tsx`, Hugeicons by name), legal page layout (`legal-page.tsx`), buttons, rise-in animation, loading screen, smooth scroll, 3D scenes, count-up, feature tiles, questions list, call to action |
 | `components/home/` | The home page hero, phone screens, how it works (the record thread) and check-in |
 | `components/why/` | The Why Karevo comparison, audiences and security sections |
 | `lib/` | Site links and contact details, questions and answers, art sizes, motion settings, the shared scroll listener, the 3D scenes |
