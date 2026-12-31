@@ -7,6 +7,7 @@ import { Hero } from "@/components/home/hero";
 import { HowItWorks } from "@/components/home/how-it-works";
 import { Icon } from "@/components/icons";
 import { Section, SectionHeading } from "@/components/layout";
+import { Products } from "@/components/products";
 import { Reveal } from "@/components/reveal";
 import { HOME_TINT_CARDS, TintCards } from "@/components/tint-cards";
 import { FAQS } from "@/lib/faqs";
@@ -20,9 +21,9 @@ export default function HomePage() {
 
       <Section>
         <SectionHeading
-          title="Everything Karevo does,"
-          accent="in plain words"
-          lead="No confusing dashboards and no medical jargon. Here is what you get."
+          title="Everything K-ID"
+          accent="does for you"
+          lead="No confusing screens and no medical words. Here is what you get."
           className="mb-14"
         />
         <Reveal inView>
@@ -33,10 +34,14 @@ export default function HomePage() {
       <Section className="pt-0 md:pt-0">
         <SectionHeading
           title="Care that follows you everywhere"
-          lead="Switch clinics or see a new doctor, and your history comes with you."
+          lead="Change hospitals or see a new doctor, and your history comes with you."
           className="mb-14"
         />
         <TintCards cards={HOME_TINT_CARDS} />
+      </Section>
+
+      <Section className="pt-0 md:pt-0">
+        <Products />
       </Section>
 
       <Section tint>

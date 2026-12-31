@@ -9,8 +9,8 @@ export const SITE_URL = "https://www.karevo.id";
 
 export const NAV_LINKS = [
   { label: "Home", href: "/" },
-  { label: "Why Karevo", href: "/why-karevo" },
-  { label: "Features", href: "/features" },
+  { label: "About us", href: "/about" },
+  { label: "K-ID", href: "/k-id" },
   { label: "FAQ", href: "/faq" },
   { label: "Contact us", href: "/contact" },
 ] as const;

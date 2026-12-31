@@ -24,8 +24,11 @@ export default function config(phase: string): NextConfig {
     poweredByHeader: false,
     async redirects() {
       return [
-        // The old site showed the Why Karevo page at /about-us.
-        { source: "/about-us", destination: "/why-karevo", permanent: true },
+        // The old site showed the about page at /about-us; this site called
+        // it Why Karevo, and called the K-ID page Features.
+        { source: "/about-us", destination: "/about", permanent: true },
+        { source: "/why-karevo", destination: "/about", permanent: true },
+        { source: "/features", destination: "/k-id", permanent: true },
       ];
     },
     async headers() {

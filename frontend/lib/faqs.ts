@@ -1,39 +1,51 @@
-// Questions and answers, shared by the home page and /faq. Checked against
-// the product on 30 December 2026: the visit QR works once and expires after
-// 5 minutes; share links last 1 hour, 24 hours, 7 days or a single use;
-// offline sharing keeps details on the phone behind the user's PIN.
+// Questions and answers, shared by the home page (the first four) and /faq.
+// Checked against the product on 30 December 2026: the visit QR works once
+// and expires after 5 minutes; share links last 1 hour, 24 hours, 7 days or a
+// single use; offline sharing keeps details on the phone behind the user's
+// PIN. The Karevo API is not built yet, so its answer promises nothing more
+// than what it is for.
 
 export type Faq = { question: string; answer: string };
 
 export const FAQS: Faq[] = [
   {
-    question: "What is the Karevo ID (K-ID)?",
+    question: "What is K-ID?",
     answer:
-      "K-ID is your personal digital health identity: one secure profile that holds your medical records, test results and health history, with you in control. Whenever you need to share your records with a doctor, hospital or organisation, you do it from your phone.",
+      "K-ID (short for Karevo ID) is your own health ID. It keeps your medical records, test results and health history in one safe place, and you are in charge of it. When a doctor or hospital needs your records, you share them from your phone.",
+  },
+  {
+    question: "Who is behind K-ID?",
+    answer:
+      "Karevo Technologies, a health technology company based in Ogbomoso, Oyo State. We build simple tools that fix everyday problems in healthcare. K-ID is our first product, and more are on the way.",
   },
   {
     question: "Who puts my records on K-ID?",
     answer:
-      "Only verified labs, hospitals and clinics can add records to your profile. You can't upload or edit your own records. This is on purpose: it means every record on your profile is verified, and whoever receives it can trust it.",
+      "Only hospitals, clinics and labs we have checked can add records to your K-ID. You can't add or change records yourself. That is on purpose: every record on your K-ID came from a real hospital or lab, so whoever sees it can trust it.",
   },
   {
     question: "How do I share my records with a doctor?",
     answer:
-      "Show the visit QR code in the app and the clinic scans it. Each code works once and expires after five minutes, so nobody else can use it. You can also share a secure link: you choose which records it includes, and whether it lasts an hour, a day, a week or a single use.",
+      "Show the visit QR code in the app and the hospital scans it. Each code works once and stops working after five minutes, so nobody else can use it. You can also send a secure link: you choose which records it shows, and whether it lasts an hour, a day, a week or just one use.",
   },
   {
-    question: "Is my health data safe?",
+    question: "Are my health records safe?",
     answer:
-      "Yes. Your records are encrypted, and no record leaves your profile without your approval. You can see who has access to your records and stop it at any time.",
+      "Yes. Your records are encrypted, which means they are scrambled so only the right people can read them. No record leaves your K-ID unless you say yes, and you can see who has access and stop it any time.",
   },
   {
-    question: "What if I don't have internet at the hospital?",
+    question: "What if there is no internet at the hospital?",
     answer:
-      "Turn on offline sharing in the app's settings before you go. A clinic can then read your details even without a connection. They stay encrypted on your phone and only open with your PIN.",
+      "Turn on offline sharing in the app's settings before you go. The hospital can then read your details even without internet. They stay locked on your phone and only open with your PIN.",
   },
   {
     question: "Do I have to pay to use K-ID?",
     answer:
-      "Creating your K-ID account is free. A small monthly fee unlocks full record sharing features. Pricing is set specifically for Nigeria and will be confirmed at launch.",
+      "Signing up for K-ID is free. Some sharing features will need a small monthly fee. We will share the price, set for Nigeria, when we launch.",
+  },
+  {
+    question: "What is the Karevo API?",
+    answer:
+      "It is something we are building for hospitals, labs and health apps, so their systems can connect to K-ID. It is not ready yet. We are building it so that records only move between systems when the patient says yes.",
   },
 ];

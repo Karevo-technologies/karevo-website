@@ -26,26 +26,27 @@ const spaceGrotesk = localFont({
 });
 
 const DESCRIPTION =
-  "Karevo gives you one secure health ID. Verified clinics add your records to it, and you decide who sees them.";
+  "Karevo Technologies makes healthcare simpler. Our first product, K-ID, keeps your health records safe on your phone, and only you decide who sees them.";
+const TITLE = "Karevo Technologies: K-ID, your health records wherever you go";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Karevo: your health records, wherever you go",
-    template: "%s | Karevo",
+    default: TITLE,
+    template: "%s | Karevo Technologies",
   },
   description: DESCRIPTION,
   applicationName: "Karevo",
   openGraph: {
     type: "website",
-    siteName: "Karevo",
+    siteName: "Karevo Technologies",
     locale: "en_NG",
-    title: "Karevo: your health records, wherever you go",
+    title: TITLE,
     description: DESCRIPTION,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Karevo: your health records, wherever you go",
+    title: TITLE,
     description: DESCRIPTION,
   },
 };
