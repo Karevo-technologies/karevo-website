@@ -5,7 +5,6 @@ import { FeatureBento } from "@/components/feature-bento";
 import { Icon } from "@/components/icons";
 import { Section, SectionHeading } from "@/components/layout";
 import { PageIntro } from "@/components/page-intro";
-import { Reveal } from "@/components/reveal";
 import { SceneOnView } from "@/components/scene";
 import { cn } from "@/lib/cn";
 import { ART } from "@/lib/art";
@@ -53,12 +52,11 @@ export default function KidPage() {
       <section className="pb-20 md:pb-[120px]">
         <div className="mx-auto grid w-full max-w-[1248px] gap-16 px-5 md:gap-24 md:px-6">
           {STEPS.map((step, index) => (
-            <Reveal
-              inView
+            <div
               key={step.title}
               className="grid items-center gap-8 md:grid-cols-2 md:gap-16"
             >
-              {/* Each scene builds in as it comes on screen, like the home page story. */}
+              {/* Each scene is already built when people reach it, then floats. */}
               <SceneOnView
                 name={step.scene}
                 className={cn("w-full max-w-[520px]", index % 2 === 1 && "md:order-2 md:justify-self-end")}
@@ -68,7 +66,7 @@ export default function KidPage() {
                 <h2 className="type-h2">{step.title}</h2>
                 <p className="type-lead-sm text-ink-muted">{step.body}</p>
               </div>
-            </Reveal>
+            </div>
           ))}
         </div>
       </section>
@@ -80,15 +78,13 @@ export default function KidPage() {
           lead="No confusing screens and no medical words."
           className="mb-14"
         />
-        <Reveal inView>
-          <FeatureBento />
-        </Reveal>
-        <Reveal inView className="mt-10">
+        <FeatureBento />
+        <div className="mt-10">
           <Link href="/faq" className="inline-flex items-center gap-1 font-semibold text-accent hover:underline">
             Questions? Read the answers
             <Icon name="chevronRight" className="size-4" />
           </Link>
-        </Reveal>
+        </div>
       </Section>
 
       <div className="pt-20 md:pt-[120px]">

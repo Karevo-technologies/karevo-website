@@ -15,7 +15,7 @@ export default function CookiePolicyPage() {
   return (
     <LegalPage
       title="Cookie policy"
-      updated="30 December 2026"
+      updated="31 December 2026"
       intro={
         <p>
           Cookies are small files a website keeps in your browser. Browser storage is similar, but it stays on your
@@ -76,13 +76,6 @@ export default function CookiePolicyPage() {
                 use the light theme.
               </>,
               "Until you change it or clear your browser.",
-            ],
-            [
-              "This website",
-              <>
-                <Key>kv-seen</Key>: that you have already seen the opening screen, so it shows only on your first page.
-              </>,
-              "Until you close the tab.",
             ],
             [
               "Karevo app",

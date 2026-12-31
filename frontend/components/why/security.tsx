@@ -9,7 +9,6 @@ import { SPRING_FAST } from "@/lib/motion";
 import { Button } from "../button";
 import { CountUp } from "../count-up";
 import { Icon, type IconName } from "../icons";
-import { Reveal } from "../reveal";
 import { StatusTag } from "../status-tag";
 
 const PILLARS: Array<{ icon: IconName; title: string; body: string }> = [
@@ -101,7 +100,7 @@ export function Security() {
   return (
     <div className="grid gap-5">
       <div className="grid gap-5 lg:grid-cols-2">
-        <Reveal inView className="h-full">
+        <div className="h-full">
           <div className="on-hero flex h-full min-h-80 flex-col rounded-xl bg-gradient-to-b from-hero-from to-hero-to p-8 text-on-hero md:p-10">
             <span className="grid size-11 place-items-center rounded-full bg-pill-on-hero">
               <Icon name="shield" className="size-5" />
@@ -112,10 +111,10 @@ export function Security() {
               to, can open them.
             </p>
           </div>
-        </Reveal>
+        </div>
         <div className="grid gap-5">
-          {PILLARS.map((pillar, index) => (
-            <Reveal inView i={index + 1} key={pillar.title}>
+          {PILLARS.map((pillar) => (
+            <div key={pillar.title}>
               <div className="flex gap-4 rounded-lg border border-line bg-surface-card p-6">
                 <span className="grid size-10 shrink-0 place-items-center rounded-full bg-icon-ground text-plum-900 dark:text-accent">
                   <Icon name={pillar.icon} className="size-5" />
@@ -125,12 +124,12 @@ export function Security() {
                   <p className="type-body-sm text-ink-muted">{pillar.body}</p>
                 </div>
               </div>
-            </Reveal>
+            </div>
           ))}
         </div>
       </div>
 
-      <Reveal inView>
+      <div>
         <div className="grid items-center gap-8 rounded-xl bg-tint-plum p-6 md:grid-cols-[1fr_auto] md:p-10">
           <div className="grid max-w-[520px] gap-3">
             <h3 className="type-h3">A new hospital asks</h3>
@@ -141,7 +140,7 @@ export function Security() {
           </div>
           <ShareRequest />
         </div>
-      </Reveal>
+      </div>
     </div>
   );
 }

@@ -1,16 +1,25 @@
-"use client";
-
-// A 3D scene in its coloured room. The room shows while it has the class
-// is-now; the scene builds in while it also has is-build, and clears away
-// when that goes. The timing is all CSS (see "Scroll story" in globals.css).
+// A 3D scene in its coloured room (motion guide v2, 31 December 2026).
+//
+// The room shows while it has the class is-now. Its scene has three states:
+// waiting (no class: every part hidden), built (is-built: the platform rises,
+// the main object grows and turns to face you, the helpers pop out) and gone
+// (is-gone: the platform drops, the main object flies up and out, the
+// helpers shrink away). The states are CSS transitions on a <span> round
+// each layer, so a scene can turn back halfway when people scroll up; the
+// endless floating is on the picture inside, so the two never fight. All the
+// timing is in globals.css ("Scroll story").
 
 import Image from "next/image";
-import { useRef, type CSSProperties, type Ref } from "react";
-import { useInView } from "motion/react";
+import type { CSSProperties, Ref } from "react";
 import { cn } from "@/lib/cn";
 import { SCENES, type SceneKey } from "@/lib/scenes";
 
-const LAYER_CLASS = { stage: "kv-layer-stage", main: "kv-layer-main", a: "kv-layer-help", b: "kv-layer-help" };
+const PART_CLASS = {
+  stage: "kv-part-stage",
+  main: "kv-part-main",
+  a: "kv-part-help",
+  b: "kv-part-help kv-part-help-b",
+};
 
 export function Room({
   name,
@@ -35,29 +44,27 @@ export function Room({
     >
       <div className="kv-scene">
         {scene.layers.map(([layer, origin]) => (
-          <Image
-            key={layer}
-            src={`/art/layers/layer-${name}-${layer}.webp`}
-            alt=""
-            fill
-            sizes={sizes}
-            loading={eager ? "eager" : "lazy"}
-            className={cn("kv-layer", LAYER_CLASS[layer])}
-            style={{ "--origin": origin } as CSSProperties}
-          />
+          <span key={layer} className={cn("kv-part", PART_CLASS[layer])} style={{ "--origin": origin } as CSSProperties}>
+            <Image
+              src={`/art/layers/layer-${name}-${layer}.webp`}
+              alt=""
+              fill
+              sizes={sizes}
+              loading={eager ? "eager" : "lazy"}
+              className="kv-art"
+            />
+          </span>
         ))}
       </div>
     </div>
   );
 }
 
-/** A scene on its own: it builds in once, when it is 40% on screen, then floats. */
+/** A scene on its own, already built when people reach it, then floating. */
 export function SceneOnView({ name, className }: { name: SceneKey; className?: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const shown = useInView(ref, { once: true, amount: 0.4 });
   return (
-    <div ref={ref} aria-hidden="true" className={cn("relative aspect-square overflow-hidden rounded-xl", className)}>
-      <Room name={name} sizes="(max-width: 800px) 100vw, 520px" className={cn("is-now", shown && "is-build")} />
+    <div aria-hidden="true" className={cn("relative aspect-square overflow-hidden rounded-xl", className)}>
+      <Room name={name} sizes="(max-width: 800px) 100vw, 520px" className="is-now is-built" />
     </div>
   );
 }

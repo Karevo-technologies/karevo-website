@@ -4,7 +4,6 @@ import { Icon, type IconName } from "@/components/icons";
 import { Section, SectionHeading } from "@/components/layout";
 import { PageIntro } from "@/components/page-intro";
 import { Products } from "@/components/products";
-import { Reveal } from "@/components/reveal";
 import { Audiences } from "@/components/why/audiences";
 import { Comparison } from "@/components/why/comparison";
 import { Security } from "@/components/why/security";
@@ -57,8 +56,8 @@ export default function AboutPage() {
           className="mb-14"
         />
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {PROBLEMS.map((problem, index) => (
-            <Reveal as="li" inView i={index} key={problem.title}>
+          {PROBLEMS.map((problem) => (
+            <li key={problem.title}>
               <div className="h-full rounded-lg bg-surface-card p-6">
                 <span className="mb-4 grid size-10 place-items-center rounded-full bg-icon-ground text-plum-900 dark:text-accent">
                   <Icon name={problem.icon} className="size-5" />
@@ -66,7 +65,7 @@ export default function AboutPage() {
                 <h3 className="mb-2 font-display text-[16px] font-bold leading-6">{problem.title}</h3>
                 <p className="type-body-sm text-ink-muted">{problem.body}</p>
               </div>
-            </Reveal>
+            </li>
           ))}
         </ul>
       </Section>

@@ -6,8 +6,8 @@
 //
 // Phones: the cards stack in one column and pin one over another as you
 // scroll; the card underneath shrinks back and dims as the next one covers
-// it, following the scroll. Each card's object swings in as the card
-// arrives, then floats. Desktop: two cards side by side over a wide one.
+// it, following the scroll. Each card's object is there from the start and
+// floats. Desktop: two cards side by side over a wide one.
 // With less motion asked for, the cards are a plain column.
 
 import Image from "next/image";
@@ -76,20 +76,6 @@ export function TintCards({ cards }: { cards: [Card, Card, Card] }) {
     const cardsEls = items.map((item) => item.querySelector<HTMLElement>(".kv-stack-card"));
     const shades = items.map((item) => item.querySelector<HTMLElement>(".kv-stack-shade"));
 
-    // Each object swings in once, as its card arrives.
-    const seen = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-in");
-            seen.unobserve(entry.target);
-          }
-        }
-      },
-      { threshold: 0.35 },
-    );
-    items.forEach((item) => seen.observe(item));
-
     const job = () => {
       const stacking = small.matches && !calm.matches;
       items.forEach((item, i) => {
@@ -109,11 +95,7 @@ export function TintCards({ cards }: { cards: [Card, Card, Card] }) {
         shade.style.opacity = (DIM * covered).toFixed(3);
       });
     };
-    const stop = onScroll(job);
-    return () => {
-      stop();
-      seen.disconnect();
-    };
+    return onScroll(job);
   }, []);
 
   const [first, second, third] = cards;

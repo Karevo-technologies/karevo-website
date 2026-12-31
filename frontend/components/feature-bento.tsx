@@ -1,15 +1,15 @@
 "use client";
 
 // Six feature tiles that show real pieces of the product instead of icons and
-// paragraphs. Each has one moving thing, played once when the tiles scroll
-// into view; only the floating 3D objects keep going. Names and numbers are
-// sample data.
+// paragraphs. Every tile is complete when people reach it (motion guide v2):
+// only the 3D objects float, the time limit counts up, and a toast pops up
+// once the tiles are in view. Names and numbers are sample data.
 
 import Image from "next/image";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/cn";
-import { SPRING, SPRING_FAST } from "@/lib/motion";
+import { SPRING_FAST } from "@/lib/motion";
 import { Button } from "./button";
 import { useCountUp } from "./count-up";
 import { Icon } from "./icons";
@@ -40,12 +40,7 @@ export function FeatureBento() {
       className="grid gap-2 overflow-hidden rounded-xl md:grid-cols-2 lg:grid-cols-3"
     >
       <Tile title="One ID for every visit">
-        <motion.div
-          className={cn(MINI, "inset-x-9 -bottom-3.5 grid gap-3.5 px-5 pb-8 pt-5")}
-          initial={{ y: 60, opacity: 0 }}
-          animate={play ? { y: 0, opacity: 1 } : undefined}
-          transition={reduce ? { duration: 0 } : SPRING}
-        >
+        <div className={cn(MINI, "inset-x-9 -bottom-3.5 grid gap-3.5 px-5 pb-8 pt-5")}>
           <div>
             <small className={SMALL}>Name</small>Ada Obi
           </div>
@@ -55,7 +50,7 @@ export function FeatureBento() {
           <div>
             <small className={SMALL}>Blood group</small>O positive
           </div>
-        </motion.div>
+        </div>
         <Image
           {...ART["icon-id"]}
           alt=""
@@ -71,17 +66,14 @@ export function FeatureBento() {
           { title: "Visit summary", note: "12 Nov", inset: 36, top: 196 },
           { title: "Full blood count", note: "Sample Clinic, 12 Nov", inset: 27, top: 248 },
         ].map((card, index) => (
-          <motion.div
+          <div
             key={card.title}
             className={cn(MINI, index === 3 ? "h-24" : "h-[70px]")}
             style={{ left: card.inset, right: card.inset, top: card.top }}
-            initial={{ y: (3 - index) * 52 }}
-            animate={play ? { y: 0 } : undefined}
-            transition={reduce ? { duration: 0 } : { ...SPRING, duration: 0.7, delay: 0.1 + index * 0.06 }}
           >
             {card.title}
             <small className={SMALL}>{card.note}</small>
-          </motion.div>
+          </div>
         ))}
       </Tile>
 
@@ -106,17 +98,12 @@ export function FeatureBento() {
           alt=""
           className="kv-float absolute left-1/2 top-[100px] -ml-[60px] w-[120px]"
         />
-        <motion.div
-          className={cn(MINI, "inset-x-9 bottom-9 flex items-center justify-between gap-3")}
-          initial={{ y: 24, opacity: 0 }}
-          animate={play ? { y: 0, opacity: 1 } : undefined}
-          transition={reduce ? { duration: 0 } : { ...SPRING, delay: 0.25 }}
-        >
+        <div className={cn(MINI, "inset-x-9 bottom-9 flex items-center justify-between gap-3")}>
           <div>
             Amlodipine 5 mg<small className={SMALL}>Sample Clinic, 12 Nov</small>
           </div>
           <StatusTag variant="success" icon="check" label="Current" />
-        </motion.div>
+        </div>
       </Tile>
 
       <TimeLimitTile />
@@ -181,9 +168,15 @@ function ApproveTile({ play, reduce }: { play: boolean; reduce: boolean }) {
 }
 
 // 31 ticks around a half circle, lit one by one as the time limit fills.
+// Rounded to 2 decimals: the server and the browser can differ in the last
+// digit of cos and sin, which React reports as a mismatch.
+const round2 = (value: number) => Math.round(value * 100) / 100;
 const TICKS = Array.from({ length: 31 }, (_, index) => {
   const angle = Math.PI - (index / 30) * Math.PI;
-  const point = (radius: number) => [150 + radius * Math.cos(angle), 150 - radius * Math.sin(angle)];
+  const point = (radius: number) => [
+    round2(150 + radius * Math.cos(angle)),
+    round2(150 - radius * Math.sin(angle)),
+  ];
   const [x1, y1] = point(126);
   const [x2, y2] = point(146);
   return { x1, y1, x2, y2 };

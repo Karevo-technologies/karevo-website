@@ -6,10 +6,11 @@
 // Dynamic Island and home bar added. Ada Obi, City Lab and the rest are not
 // real.
 //
-// The app phone shows Home, Records or Consents (`show`). Changing it swipes
-// like the app does: the new screen pushes the old one off the side. The QR
-// phone can show the front desk scanning the code (`scan`): a light passes
-// over it, then it is used up.
+// The app phone shows Home, Records or Consents (`show`). Its screen never
+// slides: every screen it can change to (`screens`) is loaded up front and
+// kept ready underneath, so a change is instant and the new screen's details
+// are already in place. The QR phone can show the front desk scanning the
+// code (`scan`): a light passes over it, then it is used up.
 
 import Image from "next/image";
 import { cn } from "@/lib/cn";
@@ -25,8 +26,6 @@ const SHOT_HEIGHT = 2556;
 
 // Where the QR code sits in the QR screenshot, as a share of the screen.
 const QR_BOX = { left: "24.55%", top: "60.80%", width: "50.89%", height: "23.47%" };
-
-const ORDER: AppShot[] = ["home", "records", "access"];
 
 const LABELS: Record<AppShot | "qr", string> = {
   home: "The K-ID app with sample data: Ada Obi's Karevo ID card, quick actions, and City Lab asking to see her records",
@@ -68,6 +67,7 @@ export const PHONE_SIZE = { width: 314, height: 658 } as const;
 export function PhoneMock({
   screen = "app",
   show = "home",
+  screens = [show],
   scan = "idle",
   priority,
   className,
@@ -75,6 +75,8 @@ export function PhoneMock({
   screen?: PhoneScreen;
   /** App phone: which screen is showing. */
   show?: AppShot;
+  /** App phone: every screen it may change to, loaded up front. */
+  screens?: AppShot[];
   /** QR phone: the front desk scanning the code. */
   scan?: ScanState;
   /** Load the first screen straight away: only for a phone on the first screen. */
@@ -102,32 +104,22 @@ export function PhoneMock({
       <span aria-hidden="true" className="absolute -right-[3px] top-[186px] h-[84px] w-[3px] rounded-r-[2px] bg-[#2c2a30]" />
 
       <div className="relative size-full overflow-hidden rounded-[46px] bg-surface-app">
-        {screen === "qr" ? <QrScreen scan={scan} /> : <AppScreens show={show} priority={priority} />}
+        {screen === "qr" ? (
+          <QrScreen scan={scan} />
+        ) : (
+          // Every screen loads straight away; only the one showing is visible.
+          screens.map((shot, index) => (
+            <Screenshot
+              key={shot}
+              shot={shot}
+              priority={priority && index === 0}
+              eager
+              className={shot === show ? undefined : "invisible"}
+            />
+          ))
+        )}
       </div>
     </div>
-  );
-}
-
-function AppScreens({ show, priority }: { show: AppShot; priority?: boolean }) {
-  const current = ORDER.indexOf(show);
-  return (
-    <>
-      {/* Screens before the current one wait off to the left, the rest off to
-          the right, so moving one step pushes the old screen out as the new
-          one comes in. The next screen loads early so it is ready to come in. */}
-      {ORDER.map((shot, index) => (
-        <Screenshot
-          key={shot}
-          shot={shot}
-          priority={priority && index === current}
-          eager={index === current + 1}
-          className={cn(
-            "transition-transform duration-[560ms] ease-kv",
-            index === current ? "translate-x-0" : index < current ? "-translate-x-full" : "translate-x-full",
-          )}
-        />
-      ))}
-    </>
   );
 }
 

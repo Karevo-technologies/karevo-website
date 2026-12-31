@@ -12,7 +12,6 @@ import { useCalm } from "@/lib/calm";
 import { cn } from "@/lib/cn";
 import { Icon } from "../icons";
 import { SectionHeading } from "../layout";
-import { Reveal } from "../reveal";
 import { StatusTag } from "../status-tag";
 import { PhoneMock, type ScanState } from "./phone-mock";
 
@@ -105,13 +104,13 @@ export function CheckIn() {
             lead="Show the QR code in your K-ID app. The hospital scans it and can see your records for this visit only. After that, their access ends by itself."
           />
           <ul className="grid gap-3">
-            {POINTS.map((point, index) => (
-              <Reveal as="li" inView i={index + 1} key={point} className="flex items-start gap-3">
+            {POINTS.map((point) => (
+              <li key={point} className="flex items-start gap-3">
                 <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-action text-on-action">
                   <Icon name="check" className="size-3.5" />
                 </span>
                 {point}
-              </Reveal>
+              </li>
             ))}
           </ul>
         </div>

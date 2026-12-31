@@ -6,7 +6,6 @@ import Image from "next/image";
 import { LOGIN_URL, SIGNUP_URL } from "@/lib/site";
 import { ButtonLink } from "./button";
 import { Container } from "./layout";
-import { Reveal } from "./reveal";
 import { ART } from "@/lib/art";
 
 export function CtaBand({
@@ -19,7 +18,7 @@ export function CtaBand({
   return (
     <section className="pb-20 md:pb-[120px]">
       <Container>
-        <Reveal inView>
+        <div>
           <div className="on-hero relative grid min-h-[360px] content-center justify-items-start gap-5 overflow-hidden rounded-xl bg-gradient-to-b from-hero-from to-hero-to p-8 text-on-hero md:p-16">
             <Image
               {...ART["pebble-coral"]}
@@ -47,7 +46,7 @@ export function CtaBand({
               </ButtonLink>
             </div>
           </div>
-        </Reveal>
+        </div>
       </Container>
     </section>
   );
