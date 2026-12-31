@@ -25,7 +25,7 @@ const COLUMNS: Array<{ title: string; links: FooterLink[] }> = [
     title: "Products",
     links: [
       { label: "K-ID", href: "/k-id" },
-      { label: "Karevo API", soon: "Coming later" },
+      { label: "Karevo API", soon: "v2" },
     ],
   },
   {

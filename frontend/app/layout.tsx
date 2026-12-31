@@ -70,7 +70,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <noscript>
           <style>
             {
-              "[data-reveal],.kv-piece,.kv-stack-art{opacity:1!important;transform:none!important;filter:none!important}.kv-stage::after{opacity:0!important}.kv-thread{transform:none!important}"
+              "[data-reveal],.kv-stack-art,.kv-room.is-now .kv-layer{opacity:1!important;transform:none!important;filter:none!important}"
             }
           </style>
         </noscript>
