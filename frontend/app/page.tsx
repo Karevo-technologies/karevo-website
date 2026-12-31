@@ -8,7 +8,6 @@ import { ScrollStory } from "@/components/home/scroll-story";
 import { Icon } from "@/components/icons";
 import { Section, SectionHeading } from "@/components/layout";
 import { Products } from "@/components/products";
-import { Reveal } from "@/components/reveal";
 import { HOME_TINT_CARDS, TintCards } from "@/components/tint-cards";
 import { FAQS } from "@/lib/faqs";
 
@@ -26,9 +25,7 @@ export default function HomePage() {
           lead="No confusing screens and no medical words. Here is what you get."
           className="mb-14"
         />
-        <Reveal inView>
-          <FeatureBento />
-        </Reveal>
+        <FeatureBento />
       </Section>
 
       <Section className="pt-0 md:pt-0">
@@ -48,7 +45,7 @@ export default function HomePage() {
         <div className="grid gap-10 md:grid-cols-[1fr_1.4fr] md:gap-20">
           <div>
             <SectionHeading title="Questions, answered" />
-            <Reveal inView i={1} className="mt-6">
+            <div className="mt-6">
               <Link
                 href="/faq"
                 className="inline-flex items-center gap-1 font-semibold text-accent hover:underline"
@@ -56,11 +53,11 @@ export default function HomePage() {
                 See all questions
                 <Icon name="chevronRight" className="size-4" />
               </Link>
-            </Reveal>
+            </div>
           </div>
-          <Reveal inView i={1}>
+          <div>
             <FaqAccordion items={FAQS.slice(0, 4)} />
-          </Reveal>
+          </div>
         </div>
       </Section>
 

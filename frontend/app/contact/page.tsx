@@ -5,7 +5,6 @@ import { ContactForm } from "@/components/contact-form";
 import { Icon, type IconName } from "@/components/icons";
 import { Container } from "@/components/layout";
 import { PageIntro } from "@/components/page-intro";
-import { Reveal } from "@/components/reveal";
 import { LOCATION, PHONES, WHATSAPP_URL } from "@/lib/site";
 import { ART } from "@/lib/art";
 
@@ -40,13 +39,13 @@ export default function ContactPage() {
 
       <section className="pb-20 md:pb-[120px]">
         <Container className="grid items-start gap-8 lg:grid-cols-[1.3fr_1fr] lg:gap-10">
-          <Reveal inView>
+          <div>
             <div className="rounded-xl border border-line bg-surface-card p-6 md:p-10">
               <h2 className="type-h3 mb-6">Send us a message</h2>
               <ContactForm />
             </div>
-          </Reveal>
-          <Reveal inView i={1}>
+          </div>
+          <div>
             <div className="grid gap-5">
               <div className="rounded-xl bg-surface-tint p-6 md:p-8">
                 <h2 className="type-h3 mb-6">Contact details</h2>
@@ -79,7 +78,7 @@ export default function ContactPage() {
                 </div>
               </div>
             </div>
-          </Reveal>
+          </div>
         </Container>
       </section>
     </>

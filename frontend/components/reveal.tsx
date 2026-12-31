@@ -1,58 +1,26 @@
-"use client";
+// Reveal: the first screen rises in once, as the page loads: up 28px from a
+// slight blur, one item after another, 90ms apart (motion guide v2, 31
+// December 2026). Nothing further down the page waits to be revealed: it is
+// simply there when people reach it.
+//
+// It is plain CSS (.kv-rise in globals.css), so it starts as soon as the page
+// is drawn and never waits for scripts; if scripts fail, the words still
+// show. With less motion asked for, the items simply appear.
 
-// Reveal: items come up 28px from a slight blur, one after another, 90ms
-// apart. On the first screen they rise as the loading screen lifts; further
-// down they rise once, when a quarter of them is in view. With less motion
-// asked for they simply appear (see the data-reveal rule in globals.css).
-
-import { motion, useReducedMotion } from "motion/react";
-import type { ReactNode } from "react";
-import { useCurtainLifted } from "@/lib/curtain";
-import { EASE_OUT, REVEAL_DURATION, REVEAL_STEP } from "@/lib/motion";
-
-const HIDDEN = { opacity: 0, y: 28, filter: "blur(8px)" };
-const SHOWN = { opacity: 1, y: 0, filter: "blur(0px)" };
+import type { CSSProperties, ReactNode } from "react";
+import { cn } from "@/lib/cn";
 
 type RevealProps = {
   /** Position in the sequence: each step waits another 90ms. */
   i?: number;
-  /** Reveal when scrolled into view instead of on load. */
-  inView?: boolean;
   as?: "div" | "li";
   className?: string;
   children: ReactNode;
 };
 
-export function Reveal({ i = 0, inView = false, as = "div", className, children }: RevealProps) {
-  const reduce = useReducedMotion();
-  const lifted = useCurtainLifted();
-  const Tag = as === "li" ? motion.li : motion.div;
-  const transition = reduce
-    ? { duration: 0 }
-    : { duration: REVEAL_DURATION, ease: EASE_OUT, delay: i * REVEAL_STEP };
-
-  if (inView) {
-    return (
-      <Tag
-        data-reveal=""
-        className={className}
-        initial={HIDDEN}
-        whileInView={SHOWN}
-        viewport={{ once: true, amount: 0.25 }}
-        transition={transition}
-      >
-        {children}
-      </Tag>
-    );
-  }
+export function Reveal({ i = 0, as: Tag = "div", className, children }: RevealProps) {
   return (
-    <Tag
-      data-reveal=""
-      className={className}
-      initial={HIDDEN}
-      animate={lifted || reduce ? SHOWN : HIDDEN}
-      transition={transition}
-    >
+    <Tag data-reveal="" className={cn("kv-rise", className)} style={{ "--i": i } as CSSProperties}>
       {children}
     </Tag>
   );

@@ -1,7 +1,7 @@
 "use client";
 
 // The top of the home page: the hero, and the K-ID section after it, joined by
-// the phone hand-off from the motion guide (30 December 2026).
+// the phone hand-off from the motion guide (v2, 31 December 2026).
 //
 // The hero is the flat plum from the Figma background, with its two glowing
 // rings behind the phone (see lib/art.ts). As the page scrolls, the phone
@@ -9,11 +9,15 @@
 // lands 36px inside the K-ID section's plum tile, then scrolls away with it,
 // cropped by the tile's bottom edge. Its speed is worked out so it lands
 // while the tile is on screen, and never goes above 0.32 of the page speed.
-// On phones, once it lands, it slides down out of sight, changes to the
-// Records screen and comes back up; scrolling back up reverses that.
+//
+// Once it lands, it drops out of sight below the tile's edge and comes back
+// up as the Records phone. The screen changes while it is out of sight, and
+// the Records screen is loaded from the start, so its details are already in
+// place as it comes up: nothing moves on either screen. Scrolling back up
+// reverses it.
 //
 // With less motion asked for, the phone stays in the hero and the tile shows
-// its own still phone.
+// its own still Records phone.
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
@@ -29,7 +33,8 @@ import { PhoneMock, type AppShot } from "./phone-mock";
 const FASTEST = 0.32; // the most the phone moves for each pixel scrolled
 const REST = 40; // where the tile's top is on screen when the phone lands
 const INSET = 36; // gap between the tile's top and the landed phone
-const SWAP_HALF = 500; // ms: down out of sight, then back up with the other screen
+const SWAP_HALF = 500; // ms: down out of sight, then back up as the Records phone
+const SCREENS: AppShot[] = ["home", "records"];
 
 const POINTS = [
   "Test results, prescriptions and visit notes",
@@ -53,7 +58,6 @@ export function Hero() {
     const tileEl = tile.current;
     if (calm || !handEl || !phoneEl || !innerEl || !tileEl) return;
 
-    const small = window.matchMedia("(max-width: 49.99rem)");
     let handTop = 0; // page position of the hero and K-ID section together
     let slotTop = 0; // the phone's resting top, measured from there
     let height = 0;
@@ -81,9 +85,9 @@ export function Hero() {
       speed = Math.max(0, Math.min(FASTEST, (slotTop - REST - INSET) / (tileTop - REST)));
     };
 
+    // Down below the tile's edge, change screen out of sight, back up.
     const swap = async () => {
       swapping = true;
-      // Far enough to drop below the tile's bottom edge, which hides it.
       const drop = Math.max(160, tileBottom - (slotTop + y));
       const down = innerEl.animate([{ transform: "translateY(0)" }, { transform: `translateY(${drop}px)` }], {
         duration: SWAP_HALF,
@@ -118,13 +122,8 @@ export function Hero() {
       const cut = slotTop + y + height - tileBottom;
       phoneEl.style.clipPath = `inset(-80px -50vw ${cut}px -50vw)`;
 
-      wanted = small.matches && y >= land - 1 ? "records" : "home";
-      if (wanted === shown || swapping) return;
-      if (small.matches) void swap();
-      else {
-        shown = wanted;
-        setShot(shown);
-      }
+      wanted = y >= land - 1 ? "records" : "home";
+      if (wanted !== shown && !swapping) void swap();
     };
 
     const remeasure = () => {
@@ -196,7 +195,7 @@ export function Hero() {
             >
               <Reveal i={4} className="absolute inset-0">
                 <div ref={inner} className="absolute inset-0">
-                  <PhoneMock show={calm ? "home" : shot} priority className="kv-phone" />
+                  <PhoneMock show={calm ? "home" : shot} screens={SCREENS} priority className="kv-phone" />
                 </div>
               </Reveal>
             </div>
@@ -207,43 +206,38 @@ export function Hero() {
       <section id="k-id" className="relative py-20 md:py-[120px]">
         <div className="mx-auto grid max-w-[1248px] items-center gap-10 px-5 md:grid-cols-[1.25fr_1fr] md:px-6">
           <div className="grid justify-items-start gap-6">
-            <Reveal inView>
-              <span className="font-display text-[16px] font-bold leading-6 text-accent">
-                K-ID, from Karevo Technologies
-              </span>
-            </Reveal>
-            <Reveal inView i={1}>
-              <h2 className="type-h2 max-w-[560px] md:type-h1">All your hospital records in one place</h2>
-            </Reveal>
-            <Reveal inView i={2}>
-              <p className="type-lead-sm max-w-[540px] text-ink-muted">
-                When you visit a hospital, clinic or lab that works with K-ID, they send your results straight to
-                you. No more lost papers, and no more doing the same test twice.
-              </p>
-            </Reveal>
+            <span className="font-display text-[16px] font-bold leading-6 text-accent">
+              K-ID, from Karevo Technologies
+            </span>
+            <h2 className="type-h2 max-w-[560px] md:type-h1">All your hospital records in one place</h2>
+            <p className="type-lead-sm max-w-[540px] text-ink-muted">
+              When you visit a hospital, clinic or lab that works with K-ID, they send your results straight to you.
+              No more lost papers, and no more doing the same test twice.
+            </p>
             <ul className="grid gap-3">
-              {POINTS.map((point, index) => (
-                <Reveal as="li" inView i={index + 3} key={point} className="flex items-start gap-3">
+              {POINTS.map((point) => (
+                <li key={point} className="flex items-start gap-3">
                   <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-action text-on-action">
                     <Icon name="check" className="size-3.5" />
                   </span>
                   {point}
-                </Reveal>
+                </li>
               ))}
             </ul>
-            <Reveal inView i={7} className="mt-2 flex flex-wrap gap-4">
+            <div className="mt-2 flex flex-wrap gap-4">
               <ButtonLink href={SIGNUP_URL} arrow>
                 Get your K-ID
               </ButtonLink>
               <ButtonLink href="/k-id" variant="neutral">
                 Learn about K-ID
               </ButtonLink>
-            </Reveal>
+            </div>
           </div>
 
-          {/* The phone lands here; on phones the tile comes first, so the phone
-              never covers the words. The same plum and rings as the hero. With
-              less motion it has its own still phone. */}
+          {/* The phone lands here and comes back up as the Records phone; on
+              phones the tile comes first, so the phone never covers the words.
+              The same plum and rings as the hero. With less motion it has its
+              own still Records phone. */}
           <div
             ref={tile}
             className="relative order-first h-[calc(var(--ph)*0.82_+_36px)] overflow-hidden rounded-xl bg-[#530a39] md:order-none"
