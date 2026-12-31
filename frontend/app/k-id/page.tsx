@@ -12,41 +12,41 @@ import { ART } from "@/lib/art";
 import type { SceneKey } from "@/lib/scenes";
 
 export const metadata: Metadata = {
-  title: "Features",
+  title: "K-ID",
   description:
-    "How the Karevo ID works, from signing up to your next clinic visit, and everything it does for you.",
-  alternates: { canonical: "/features" },
+    "K-ID is your health ID for life, from Karevo Technologies. See how it works, from signing up to your next hospital visit.",
+  alternates: { canonical: "/k-id" },
 };
 
 const STEPS: Array<{ title: string; body: string; scene: SceneKey }> = [
   {
-    title: "Create your Karevo ID",
-    body: "Sign up in minutes and get a health ID that belongs to you, not to any single hospital. Every future visit builds on it.",
+    title: "Get your K-ID",
+    body: "Sign up in a few minutes. You get a health ID that is yours, not any one hospital's. Every visit after that builds on it.",
     scene: "id",
   },
   {
-    title: "Clinics add your records",
-    body: "As you visit verified hospitals, clinics, labs and pharmacies, they add your results, prescriptions and visit notes to your profile.",
+    title: "Hospitals add your records",
+    body: "When you visit a hospital, clinic, lab or pharmacy we have checked, they add your results, prescriptions and visit notes to your K-ID.",
     scene: "records",
   },
   {
     title: "You decide who sees them",
-    body: "Show your visit QR code at the front desk, or approve a clinic's request in the app. You choose what they see and for how long.",
+    body: "Show your QR code at the front desk, or say yes to a hospital's request in the app. You choose what they see and for how long.",
     scene: "access",
   },
   {
     title: "Your history grows with you",
-    body: "Each visit, test and prescription is added, so the next doctor starts with the full picture instead of a blank page.",
+    body: "Every visit, test and prescription is added, so your next doctor starts with the full story, not a blank page.",
     scene: "care",
   },
 ];
 
-export default function FeaturesPage() {
+export default function KidPage() {
   return (
     <>
       <PageIntro
-        title="How Karevo works"
-        lead="From your first sign-up to your next clinic visit, in four steps."
+        title="K-ID: your health ID for life"
+        lead="K-ID is the first product from Karevo Technologies. Here is how it works, from signing up to your next hospital visit."
         art={ART["icon-id"]}
       />
 
@@ -75,9 +75,9 @@ export default function FeaturesPage() {
 
       <Section tint>
         <SectionHeading
-          title="Everything Karevo does,"
-          accent="in plain words"
-          lead="No confusing dashboards and no medical jargon."
+          title="Everything K-ID"
+          accent="does for you"
+          lead="No confusing screens and no medical words."
           className="mb-14"
         />
         <Reveal inView>

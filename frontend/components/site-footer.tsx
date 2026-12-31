@@ -9,14 +9,23 @@ import { Container } from "./layout";
 import { LogoWhite } from "./logo";
 import { ThemeSwitch } from "./theme";
 
-const COLUMNS = [
+// A link without an address is something not out yet: it shows with a tag.
+type FooterLink = { label: string; href?: string; soon?: string };
+
+const COLUMNS: Array<{ title: string; links: FooterLink[] }> = [
   {
-    title: "Product",
+    title: "Company",
     links: [
-      { label: "Why Karevo", href: "/why-karevo" },
-      { label: "Features", href: "/features" },
+      { label: "About us", href: "/about" },
       { label: "FAQ", href: "/faq" },
       { label: "Contact us", href: "/contact" },
+    ],
+  },
+  {
+    title: "Products",
+    links: [
+      { label: "K-ID", href: "/k-id" },
+      { label: "Karevo API", soon: "Coming later" },
     ],
   },
   {
@@ -36,12 +45,12 @@ export function SiteFooter() {
   return (
     <footer className="on-hero relative overflow-hidden bg-footer-ground text-on-hero">
       <Container className="relative pt-14 pb-[max(120px,calc((100vw-80px)*0.16))]">
-        <div className="grid gap-10 sm:grid-cols-2 md:grid-cols-[2fr_1fr_1fr_1.2fr]">
+        <div className="grid gap-10 sm:grid-cols-2 md:grid-cols-[2fr_1fr_1fr_1fr_1.2fr]">
           <section className="grid content-start justify-items-start gap-4 sm:col-span-2 md:col-span-1">
             <LogoWhite className="h-9" />
             <p className="type-body-sm max-w-[300px] text-on-hero-muted">
-              Secure, portable medical records that put patients in charge of their health history,
-              across Nigeria.
+              Karevo Technologies makes healthcare simpler. Our first product, K-ID, keeps your health records safe
+              on your phone, wherever you go in Nigeria.
             </p>
             <ButtonLink href={WHATSAPP_URL} variant="hero" size="sm" className="mt-2">
               Join on WhatsApp
@@ -54,10 +63,19 @@ export function SiteFooter() {
               <h2 className="mb-3 font-display text-[14px] font-bold leading-5">{column.title}</h2>
               <ul className="grid gap-2">
                 {column.links.map((link) => (
-                  <li key={link.href}>
-                    <Link href={link.href} className={linkClass}>
-                      {link.label}
-                    </Link>
+                  <li key={link.label}>
+                    {link.href ? (
+                      <Link href={link.href} className={linkClass}>
+                        {link.label}
+                      </Link>
+                    ) : (
+                      <span className="type-body-sm inline-flex flex-wrap items-center gap-2 text-on-hero-muted">
+                        {link.label}
+                        <span className="rounded-full bg-plum-800 px-2 py-0.5 text-[11px] font-semibold leading-4 text-white">
+                          {link.soon}
+                        </span>
+                      </span>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -81,7 +99,7 @@ export function SiteFooter() {
 
         <hr className="mt-10 mb-5 border-plum-800" />
         <div className="relative z-10 flex flex-wrap items-center justify-between gap-4">
-          <p className="type-body-sm text-on-hero-muted">© {year} Karevo. All rights reserved.</p>
+          <p className="type-body-sm text-on-hero-muted">© {year} Karevo Technologies. All rights reserved.</p>
           <ThemeSwitch />
         </div>
       </Container>

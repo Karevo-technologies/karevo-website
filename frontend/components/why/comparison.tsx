@@ -1,6 +1,6 @@
 "use client";
 
-// "The old way" against "The Karevo way". It starts on the old way and
+// "The old way" against "With K-ID". It starts on the old way and
 // switches by itself once the card is in view, unless someone picks a side.
 
 import { useEffect, useRef, useState } from "react";
@@ -11,18 +11,18 @@ import { Icon } from "../icons";
 import { SegmentedControl } from "../segmented-control";
 
 const ROWS = [
-  { old: "Paper folders or scattered clinic records", karevo: "One profile, always up to date" },
-  { old: "Repeating your medical history at every new visit", karevo: "Your history travels with you" },
-  { old: "Lost prescriptions and no record of what you take", karevo: "Every prescription kept on your profile" },
-  { old: "No quick way to share records with a new clinic", karevo: "One secure link or QR code, shared when you choose" },
-  { old: "No idea who has seen your file", karevo: "You see who has access, and you can stop it" },
+  { old: "Paper folders, or records spread across many hospitals", karevo: "All your records in one place, always up to date" },
+  { old: "Telling your whole history again at every new hospital", karevo: "Your history goes with you" },
+  { old: "Lost prescriptions, and no record of what you take", karevo: "Every prescription saved on your K-ID" },
+  { old: "No quick way to share records with a new hospital", karevo: "Share with one QR code or link, only when you choose" },
+  { old: "No idea who has seen your records", karevo: "You can see who has access, and stop it any time" },
 ];
 
 type View = "old" | "karevo";
 
 const OPTIONS = [
   { value: "old", label: "The old way" },
-  { value: "karevo", label: "The Karevo way" },
+  { value: "karevo", label: "With K-ID" },
 ] as const;
 
 export function Comparison() {
@@ -59,7 +59,7 @@ export function Comparison() {
           )}
         >
           <span className="font-display text-[18px] font-bold leading-6">
-            {isOld ? "The old way" : "The Karevo way"}
+            {isOld ? "The old way" : "With K-ID"}
           </span>
           <span
             className={cn(
@@ -67,7 +67,7 @@ export function Comparison() {
               isOld ? "bg-surface-card text-ink-muted" : "bg-action text-on-action",
             )}
           >
-            {isOld ? "Before Karevo" : "With Karevo"}
+            {isOld ? "Before K-ID" : "With K-ID"}
           </span>
         </div>
         <ul className="grid gap-1 p-4 md:p-6" aria-live="polite">
@@ -92,7 +92,7 @@ export function Comparison() {
                   <Icon name={isOld ? "x" : "check"} className="size-3.5" />
                 </span>
                 <span className={isOld ? "text-ink-muted" : "font-medium text-ink"}>
-                  <span className="sr-only">{isOld ? "Old way: " : "With Karevo: "}</span>
+                  <span className="sr-only">{isOld ? "Old way: " : "With K-ID: "}</span>
                   {isOld ? row.old : row.karevo}
                 </span>
               </motion.li>

@@ -129,19 +129,19 @@ export function TintCards({ cards }: { cards: [Card, Card, Card] }) {
 export const HOME_TINT_CARDS: [Card, Card, Card] = [
   {
     title: "Your records stop getting lost",
-    body: "Paper folders tear, fade and disappear at the worst moments. Karevo keeps every result in one profile.",
+    body: "Paper folders tear, fade and go missing when you need them most. K-ID keeps every result safe in one place.",
     art: ART["icon-folder"],
     tint: "bg-tint-peach",
   },
   {
-    title: "Private by default",
-    body: "No hospital, staff member or third party can open your file without your consent.",
+    title: "Only you decide",
+    body: "No hospital, staff member or stranger can open your records unless you say yes.",
     art: ART["icon-shield"],
     tint: "bg-tint-plum",
   },
   {
-    title: "Less repeating, more care",
-    body: "With your consent, a new doctor can see your history before you sit down, so you spend less time repeating it.",
+    title: "Less explaining, more care",
+    body: "When you say yes, a new doctor can see your history before you sit down, so you don't have to explain it all again.",
     art: ART["icon-heart"],
     tint: "bg-tint-rose",
   },

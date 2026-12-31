@@ -11,7 +11,7 @@ import { ART } from "@/lib/art";
 
 export function CtaBand({
   title = "Your health records deserve a safer home",
-  body = "Create your account and take control of your medical history in minutes.",
+  body = "Get your K-ID in a few minutes. Signing up is free.",
 }: {
   title?: string;
   body?: string;
@@ -40,7 +40,7 @@ export function CtaBand({
             <p className="type-lead-sm relative max-w-[460px] text-on-hero-muted">{body}</p>
             <div className="relative flex flex-wrap gap-4">
               <ButtonLink href={SIGNUP_URL} variant="hero" arrow>
-                Create your account
+                Get your K-ID
               </ButtonLink>
               <ButtonLink href={LOGIN_URL} variant="hero-secondary">
                 Log in

@@ -11,7 +11,7 @@ import { ART } from "@/lib/art";
 
 export const metadata: Metadata = {
   title: "Contact us",
-  description: "Questions about Karevo? Send us a message, call us or join our WhatsApp community.",
+  description: "Questions about K-ID or Karevo Technologies? Send us a message, call us or join our WhatsApp community.",
   alternates: { canonical: "/contact" },
 };
 
@@ -34,7 +34,7 @@ export default function ContactPage() {
     <>
       <PageIntro
         title="Talk to us"
-        lead="Questions, feedback or partnership ideas: send us a message and we'll reply as soon as we can."
+        lead="Got a question, an idea, or want to work with us? Send us a message and we'll get back to you soon."
         art={ART["pebble-rose"]}
       />
 

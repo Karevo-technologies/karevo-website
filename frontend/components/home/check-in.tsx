@@ -17,9 +17,9 @@ import { StatusTag } from "../status-tag";
 import { PhoneMock, type ScanState } from "./phone-mock";
 
 const POINTS = [
-  "Your visit QR works once and expires after five minutes",
-  "The clinic can see your records for 2 hours, then access ends",
-  "Records from every verified clinic, in one place",
+  "Your QR code works once and stops working after 5 minutes",
+  "The hospital can see your records for 2 hours, then it stops",
+  "Your records from every hospital, all in one place",
 ];
 
 const VISIT_SECONDS = 2 * 60 * 60;
@@ -102,7 +102,7 @@ export function CheckIn() {
           <SectionHeading
             title="Check in at the front desk"
             accent="with one scan"
-            lead="Show your visit QR. The clinic scans it once and sees your records for this visit, then its access ends by itself."
+            lead="Show the QR code in your K-ID app. The hospital scans it and can see your records for this visit only. After that, their access ends by itself."
           />
           <ul className="grid gap-3">
             {POINTS.map((point, index) => (
@@ -117,7 +117,7 @@ export function CheckIn() {
         </div>
 
         <div ref={stage} className="relative h-[540px] overflow-hidden rounded-xl bg-tint-rose md:h-[580px]">
-          <div className="absolute left-1/2 top-8 -ml-[156px] origin-top scale-[0.86] md:left-10 md:top-10 md:ml-0 md:scale-100">
+          <div className="absolute left-1/2 top-8 -ml-[157px] origin-top scale-[0.86] md:left-10 md:top-10 md:ml-0 md:scale-100">
             <PhoneMock screen="qr" scan={state} />
           </div>
           <FrontDesk done={state === "done"} />
