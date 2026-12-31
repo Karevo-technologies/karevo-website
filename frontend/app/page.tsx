@@ -4,7 +4,7 @@ import { FaqAccordion } from "@/components/faq-accordion";
 import { FeatureBento } from "@/components/feature-bento";
 import { CheckIn } from "@/components/home/check-in";
 import { Hero } from "@/components/home/hero";
-import { HowItWorks } from "@/components/home/how-it-works";
+import { ScrollStory } from "@/components/home/scroll-story";
 import { Icon } from "@/components/icons";
 import { Section, SectionHeading } from "@/components/layout";
 import { Products } from "@/components/products";
@@ -16,7 +16,7 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <HowItWorks />
+      <ScrollStory />
       <CheckIn />
 
       <Section>

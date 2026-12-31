@@ -2,8 +2,8 @@
 // Checked against the product on 30 December 2026: the visit QR works once
 // and expires after 5 minutes; share links last 1 hour, 24 hours, 7 days or a
 // single use; offline sharing keeps details on the phone behind the user's
-// PIN. The Karevo API is not built yet, so its answer promises nothing more
-// than what it is for.
+// PIN. The Karevo API comes with version 2 (v2); its answer uses the
+// team's own wording.
 
 export type Faq = { question: string; answer: string };
 
@@ -46,6 +46,6 @@ export const FAQS: Faq[] = [
   {
     question: "What is the Karevo API?",
     answer:
-      "It is something we are building for hospitals, labs and health apps, so their systems can connect to K-ID. It is not ready yet. We are building it so that records only move between systems when the patient says yes.",
+      "The Karevo API is part of K-ID version 2 (v2). With it, existing hospital software (EHRs), telemedicine apps and insurers verify a K-ID, request records with the patient's consent and send new records back, without leaving their own product.",
   },
 ];

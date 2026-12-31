@@ -296,170 +296,148 @@
   filter: none !important;
 }
 
-/* The loading screen (components/curtain.tsx): plum with the Karevo symbol.
-   A script slides it up like a blind as soon as the page is ready; the CSS
-   does it at 900ms by itself in case scripts fail. */
+/* The loading screen (components/curtain.tsx): flat plum, lifted by a script
+   as soon as the fonts and hero art are ready, and by itself at 500ms. */
 #kv-curtain {
   position: fixed;
   inset: 0;
   z-index: 100;
-  display: grid;
-  place-items: center;
   background: var(--plum-900);
   pointer-events: none;
-  animation: kv-curtain-up 560ms var(--ease-in-out) 900ms forwards;
+  animation: kv-curtain-out var(--time-base) linear 500ms forwards;
 }
 #kv-curtain.is-up {
-  animation: kv-curtain-lift 560ms var(--ease-in-out) forwards;
+  animation: none;
+  opacity: 0;
+  transition: opacity var(--time-base) linear;
 }
-.kv-curtain-mark {
-  width: 56px;
-  height: auto;
-  animation: kv-mark-in 360ms var(--ease-out) both;
-}
-#kv-curtain.is-up .kv-curtain-mark {
-  animation: kv-mark-out 240ms var(--ease-in) forwards;
-}
-@keyframes kv-curtain-up {
-  to {
-    transform: translateY(-100%);
-    visibility: hidden;
-  }
-}
-@keyframes kv-curtain-lift {
-  to {
-    transform: translateY(-100%);
-    visibility: hidden;
-  }
-}
-@keyframes kv-mark-in {
-  from {
-    opacity: 0;
-    transform: scale(0.84);
-  }
-}
-@keyframes kv-mark-out {
+@keyframes kv-curtain-out {
   to {
     opacity: 0;
-    transform: translateY(-16px) scale(0.92);
+    visibility: hidden;
   }
 }
 .kv-seen #kv-curtain {
   display: none;
 }
 
-/* Scenes (components/scene.tsx). Each piece is a see-through layer. Until
-   the scene is built it waits as a muted tile; .is-built washes the colour
-   in, lifts the platform, settles the main object from above and swings the
-   small ones in around it. Then the main object bobs and the small ones
-   sway. Taking .is-built away runs it backwards, quicker. */
-.kv-stage::after {
-  content: "";
+/* Scroll story (components/home/scroll-story.tsx) and the scenes on the K-ID
+   page (components/scene.tsx). A room is one topic's coloured space; its
+   scene is a stack of see-through layers. The script adds .is-now to the
+   topic on screen and .is-build while its scene should stand; CSS does all
+   the timing. */
+.kv-room {
   position: absolute;
   inset: 0;
+  z-index: 0;
+  opacity: 0;
+  background: linear-gradient(to bottom, var(--from), var(--to));
+  /* The old room stays until the new one has faded in over it. */
+  transition: opacity 0s linear var(--time-room);
+}
+.kv-room.is-now {
   z-index: 1;
-  background: var(--surface-muted);
-  opacity: 0.82;
-  transition: opacity 260ms linear 80ms;
+  opacity: 1;
+  transition: opacity var(--time-room) linear;
 }
-.kv-stage.is-built::after {
-  opacity: 0;
-  transition: opacity 420ms linear;
+.kv-scene {
+  position: absolute;
+  inset: 0;
 }
-.kv-piece {
-  opacity: 0;
+.kv-layer {
   transform-origin: var(--origin, 50% 50%);
   transition:
-    transform 260ms var(--ease-in),
-    opacity 180ms linear;
-}
-.kv-piece-stage {
-  transform: translateY(16%) scale(0.9);
-}
-.kv-piece-main {
-  transform: translateY(-20%) scale(0.84);
-}
-.kv-piece-help {
-  transform-origin: var(--orbit, 50% 50%);
-  transform: rotate(-32deg) scale(0.6);
-}
-.kv-piece-help-2 {
-  transform: rotate(32deg) scale(0.6);
-}
-.is-built .kv-piece {
-  opacity: 1;
-  transform: none;
-  transition:
-    transform 680ms var(--ease-out),
-    opacity 260ms linear;
-}
-.is-built .kv-piece-stage {
-  transition-delay: 120ms;
-}
-.is-built .kv-piece-main {
-  transition-delay: 260ms;
-  animation: kv-bob 3800ms var(--ease-in-out) 960ms infinite alternate;
-}
-.is-built .kv-piece-help {
-  transition-delay: 420ms;
-  animation: kv-sway 5600ms var(--ease-in-out) 1120ms infinite alternate;
-}
-.is-built .kv-piece-help-2 {
-  transition-delay: 500ms;
-  animation-duration: 4800ms;
-  animation-delay: 1200ms;
-}
-@keyframes kv-bob {
-  to {
-    transform: translateY(-2.2%);
-  }
-}
-@keyframes kv-sway {
-  to {
-    transform: rotate(4deg);
-  }
-}
-
-/* The record thread (components/home/how-it-works.tsx). The script sets the
-   line's length and the record's place from the scroll, and lights each
-   marker as the line reaches it. */
-.kv-thread {
-  transform: scaleY(0);
+    transform var(--time-clear) var(--ease-in),
+    opacity 200ms linear;
   will-change: transform;
 }
-.kv-bead {
-  will-change: transform;
+/* Hidden, and how each layer leaves. */
+.kv-layer-stage {
+  transform: translateY(62%);
 }
-.kv-node {
-  transition:
-    background-color var(--time-base) var(--ease-out),
-    border-color var(--time-base) var(--ease-out),
-    color var(--time-base) var(--ease-out);
+.kv-layer-main {
+  transform: translateY(-105%) rotate(14deg);
 }
-.kv-node.is-on {
-  background: var(--action);
-  border-color: var(--action);
-  color: var(--on-action);
-}
-.kv-node::after {
-  content: "";
-  position: absolute;
-  inset: -2px;
-  border-radius: inherit;
-  border: 2px solid var(--action);
+.kv-layer-help {
+  transform: scale(0);
   opacity: 0;
-  pointer-events: none;
 }
-.kv-node.is-on::after {
-  animation: kv-ping 700ms var(--ease-out);
+/* Built: the platform rises, the main object grows and turns upright, the
+   helpers pop out where they sit; then everything floats. */
+.kv-room.is-build .kv-layer {
+  transform: none;
+  opacity: 1;
+  transition:
+    transform var(--time-build) var(--ease-out) 180ms,
+    opacity 200ms linear;
 }
-@keyframes kv-ping {
+.kv-room.is-build .kv-layer-main {
+  animation:
+    kv-enter 800ms var(--ease-out) 420ms backwards,
+    kv-hover var(--time-float) var(--ease-in-out) 1220ms infinite alternate;
+}
+.kv-room.is-build .kv-layer-help {
+  transition-delay: 620ms;
+  animation: kv-hover 5200ms var(--ease-in-out) 1400ms infinite alternate-reverse;
+}
+/* A room that is not on screen shows no scene, so two never show at once. */
+.kv-room:not(.is-now) .kv-layer {
+  opacity: 0;
+  transition: none;
+}
+@keyframes kv-enter {
   from {
-    opacity: 0.6;
+    transform: translateY(12%) scale(0.2) rotate(-50deg);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+}
+@keyframes kv-hover {
+  from {
+    transform: none;
   }
   to {
-    opacity: 0;
-    transform: scale(2.1);
+    transform: translateY(-2.5%) rotate(2.5deg);
+  }
+}
+/* The active dot stretches into a bar that fills with the scroll. */
+.kv-dot {
+  transition:
+    width var(--time-base) var(--ease-out),
+    background-color var(--time-base) var(--ease-out);
+}
+.kv-dot.is-on {
+  width: 52px;
+  background: var(--line);
+}
+/* Phones: the scene sits in the bottom half of the card, and the buttons
+   take the room's colours. */
+@media (width < 50rem) {
+  [data-room] .kv-scene {
+    inset: auto 0 0;
+    margin-inline: auto;
+    aspect-ratio: 1;
+    /* The card's height, less the words and buttons (--copy, measured by the
+       script); its clear top edge may tuck 40px under the buttons. */
+    width: min(100%, max(220px, calc(min(720px, 100svh - 32px) - var(--copy, 390px) + 40px)));
+  }
+  .kv-story-main {
+    background: var(--plum-900);
+    color: #fff;
+  }
+  .kv-story-alt {
+    background: rgb(255 255 255 / 0.7);
+    color: var(--plum-950);
+  }
+  [data-room="dark"] .kv-story-main {
+    background: #fff;
+    color: var(--plum-900);
+  }
+  [data-room="dark"] .kv-story-alt {
+    background: var(--plum-950);
+    color: #fff;
   }
 }
 
@@ -553,30 +531,27 @@
 
 /* The home hero and the K-ID section share one iPhone (components/home/hero.tsx).
    --ps is how much it is scaled, smaller on short windows so the whole phone
-   fits; --pw and --ph are its scaled size; --pt is where it rests on screen
-   while the page moves: centred, and on laptops below the site header. */
-.kv-ride {
+   shows on the first screen; --pw and --ph are its scaled size. */
+.kv-hand {
   --ps: 0.7;
   --pw: calc(314px * var(--ps));
   --ph: calc(658px * var(--ps));
-  --pt: max(24px, calc((100svh - var(--ph)) / 2));
 }
 @media (min-height: 700px) {
-  .kv-ride { --ps: 0.78; }
+  .kv-hand { --ps: 0.78; }
 }
 @media (min-height: 800px) {
-  .kv-ride { --ps: 0.86; }
+  .kv-hand { --ps: 0.86; }
 }
-@media (min-width: 768px) {
-  .kv-ride { --ps: 0.8; --pt: max(88px, calc((100svh - var(--ph)) / 2)); }
+@media (min-width: 50rem) {
+  .kv-hand { --ps: 0.8; }
 }
-@media (min-width: 768px) and (min-height: 740px) {
-  .kv-ride { --ps: 0.9; }
+@media (min-width: 50rem) and (min-height: 820px) {
+  .kv-hand { --ps: 0.9; }
 }
-@media (min-width: 768px) and (min-height: 840px) {
-  .kv-ride { --ps: 1; }
+@media (min-width: 50rem) and (min-height: 900px) {
+  .kv-hand { --ps: 1; }
 }
-/* Size only: where each box sits (relative, absolute, sticky) is set on it. */
 .kv-phone-box {
   width: var(--pw);
   height: var(--ph);
@@ -588,10 +563,6 @@
   transform: scale(var(--ps));
   transform-origin: 0 0;
 }
-/* While the phone rides the page, the two still phones only hold its places. */
-.kv-rider { display: none; }
-.kv-ride.is-riding .kv-rider { display: block; }
-.kv-ride.is-riding .kv-still { visibility: hidden; }
 
 /* Tinted cards (components/tint-cards.tsx). On phones they pin one over
    another; each card's object swings in as the card arrives, then drifts. */
@@ -622,27 +593,17 @@
 }
 
 /* With less motion asked for, nothing floats, loops or rises, and every
-   scene, thread and card is shown complete. */
+   scene and card is shown complete. */
 @media (prefers-reduced-motion: reduce) {
   #kv-curtain {
     display: none;
   }
-  .kv-piece,
+  .kv-room.is-now .kv-layer,
   .kv-stack-art {
     opacity: 1 !important;
     transform: none !important;
     animation: none !important;
   }
-  .kv-stage::after {
-    opacity: 0 !important;
-  }
-  .kv-thread {
-    transform: none !important;
-  }
-  .kv-bead {
-    display: none;
-  }
-  .kv-node::after,
   .kv-desk::after,
   .kv-float {
     animation: none !important;
