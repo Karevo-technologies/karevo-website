@@ -1,43 +1,59 @@
 "use client";
 
-// Real screenshots of the Karevo patient app inside a phone frame, in light and
-// dark to follow the site's theme. They were taken from the app itself with
-// sample data: Ada Obi, City Lab and the rest are not real.
+// Real screenshots of the K-ID app inside an iPhone, in light and dark to
+// follow the site's theme. Each screenshot is a whole iPhone screen (393 x 852
+// points at 3x): the app itself with sample data, with the iOS status bar,
+// Dynamic Island and home bar added. Ada Obi, City Lab and the rest are not
+// real.
 //
-// The home phone can move through Home, Records and Consents on its own
-// (`live`), like someone swiping through the app. The QR phone can show the
-// front desk scanning the code (`scan`): a light passes over it, then it is
-// used up.
+// The app phone shows Home, Records or Consents (`show`). Changing it swipes
+// like the app does: the new screen pushes the old one off the side. The QR
+// phone can show the front desk scanning the code (`scan`): a light passes
+// over it, then it is used up.
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
-import { useCalm } from "@/lib/calm";
 import { cn } from "@/lib/cn";
-import { useCurtainLifted } from "@/lib/curtain";
 import { Icon } from "../icons";
 
-export type PhoneScreen = "home" | "qr";
+export type PhoneScreen = "app" | "qr";
+export type AppShot = "home" | "records" | "access";
 export type ScanState = "idle" | "scanning" | "done";
 
-type Shot = "home" | "records" | "access" | "qr";
-
-// Screenshots are 375 x 793 points at 3x, the same shape as the frame's screen.
-const SHOT_WIDTH = 1125;
-const SHOT_HEIGHT = 2379;
+// Screenshots are 1179 x 2556 pixels, the same shape as the screen.
+const SHOT_WIDTH = 1179;
+const SHOT_HEIGHT = 2556;
 
 // Where the QR code sits in the QR screenshot, as a share of the screen.
-const QR_BOX = { left: "23.33%", top: "57.88%", width: "53.33%", height: "25.22%" };
+const QR_BOX = { left: "24.55%", top: "60.80%", width: "50.89%", height: "23.47%" };
 
-const LABELS: Record<PhoneScreen, string> = {
-  home: "The Karevo app with sample data: a Karevo ID card, quick actions, and a clinic asking for access, then the records and consents screens",
-  qr: "The Karevo app showing a sample visit QR code, which works once and expires after five minutes",
+const ORDER: AppShot[] = ["home", "records", "access"];
+
+const LABELS: Record<AppShot | "qr", string> = {
+  home: "The K-ID app with sample data: Ada Obi's Karevo ID card, quick actions, and City Lab asking to see her records",
+  records:
+    "The K-ID app's records screen with sample data: lab results, a prescription, a visit summary and a vaccination from three hospitals",
+  access: "The K-ID app's consents screen with sample data: who can see Ada's records, and for how long",
+  qr: "The K-ID app showing a sample visit QR code, which works once and stops working after five minutes",
 };
 
-const SWIPE: Shot[] = ["home", "records", "access"];
-const SWIPE_EVERY = 3800;
-
-function Screenshot({ shot, priority, className }: { shot: Shot; priority?: boolean; className?: string }) {
-  const common = { width: SHOT_WIDTH, height: SHOT_HEIGHT, sizes: "294px", draggable: false } as const;
+function Screenshot({
+  shot,
+  priority,
+  eager,
+  className,
+}: {
+  shot: AppShot | "qr";
+  priority?: boolean;
+  eager?: boolean;
+  className?: string;
+}) {
+  const common = {
+    width: SHOT_WIDTH,
+    height: SHOT_HEIGHT,
+    sizes: "294px",
+    draggable: false,
+    loading: priority ? undefined : eager ? "eager" : "lazy",
+  } as const;
   return (
     <span className={cn("absolute inset-0 block", className)}>
       <Image {...common} alt="" src={`/app-screens/app-${shot}-light.webp`} priority={priority} className="size-full dark:hidden" />
@@ -46,67 +62,68 @@ function Screenshot({ shot, priority, className }: { shot: Shot; priority?: bool
   );
 }
 
+/** The iPhone's outside size in CSS pixels, before any scaling. */
+export const PHONE_SIZE = { width: 314, height: 658 } as const;
+
 export function PhoneMock({
-  screen = "home",
-  live,
+  screen = "app",
+  show = "home",
   scan = "idle",
+  priority,
   className,
 }: {
   screen?: PhoneScreen;
-  /** Home phone: move through Home, Records and Consents on its own. */
-  live?: boolean;
+  /** App phone: which screen is showing. */
+  show?: AppShot;
   /** QR phone: the front desk scanning the code. */
   scan?: ScanState;
+  /** Load the first screen straight away: only for a phone on the first screen. */
+  priority?: boolean;
   className?: string;
 }) {
   return (
     <div
       role="img"
-      aria-label={LABELS[screen]}
+      aria-label={LABELS[screen === "qr" ? "qr" : show]}
       className={cn(
-        "relative h-[640px] w-[312px] overflow-hidden rounded-[48px] border-[9px] border-[#14060e] bg-surface-app shadow-[0_40px_80px_-20px_rgba(20,6,14,0.55)]",
+        "relative h-[658px] w-[314px] rounded-[56px] bg-[#1c1a1f] p-[10px] shadow-[0_40px_80px_-20px_rgba(20,6,14,0.55)]",
         className,
       )}
     >
-      {screen === "qr" ? <QrScreen scan={scan} /> : <HomeScreens live={live} />}
+      {/* The metal edge, and the buttons on its sides: the action button and
+          volume on the left, the side button on the right. */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 rounded-[56px] shadow-[inset_0_0_0_1.5px_#55515b,inset_0_0_0_3.5px_#0d0c0f]"
+      />
+      <span aria-hidden="true" className="absolute -left-[3px] top-[112px] h-7 w-[3px] rounded-l-[2px] bg-[#2c2a30]" />
+      <span aria-hidden="true" className="absolute -left-[3px] top-[160px] h-[52px] w-[3px] rounded-l-[2px] bg-[#2c2a30]" />
+      <span aria-hidden="true" className="absolute -left-[3px] top-[222px] h-[52px] w-[3px] rounded-l-[2px] bg-[#2c2a30]" />
+      <span aria-hidden="true" className="absolute -right-[3px] top-[186px] h-[84px] w-[3px] rounded-r-[2px] bg-[#2c2a30]" />
+
+      <div className="relative size-full overflow-hidden rounded-[46px] bg-surface-app">
+        {screen === "qr" ? <QrScreen scan={scan} /> : <AppScreens show={show} priority={priority} />}
+      </div>
     </div>
   );
 }
 
-function HomeScreens({ live }: { live?: boolean }) {
-  const calm = useCalm();
-  const lifted = useCurtainLifted();
-  // How many swipes so far.
-  const [step, setStep] = useState(0);
-
-  useEffect(() => {
-    if (!live || calm || !lifted) return;
-    const timer = window.setInterval(() => {
-      if (document.visibilityState === "visible") setStep((value) => value + 1);
-    }, SWIPE_EVERY);
-    return () => window.clearInterval(timer);
-  }, [live, calm, lifted]);
-
-  const moving = live && !calm && step > 0;
-  const shown = moving ? step % SWIPE.length : 0;
-  // The screen that was just showing; it is pushed out to the left.
-  const leaving = moving ? (step - 1) % SWIPE.length : -1;
-
+function AppScreens({ show, priority }: { show: AppShot; priority?: boolean }) {
+  const current = ORDER.indexOf(show);
   return (
     <>
-      {/* Like swiping in the app: the next screen pushes the last one off to the
-          left. The rest wait off to the right, moved there without animating. */}
-      {SWIPE.map((shot, index) => (
+      {/* Screens before the current one wait off to the left, the rest off to
+          the right, so moving one step pushes the old screen out as the new
+          one comes in. The next screen loads early so it is ready to come in. */}
+      {ORDER.map((shot, index) => (
         <Screenshot
           key={shot}
           shot={shot}
-          priority={index === 0}
+          priority={priority && index === current}
+          eager={index === current + 1}
           className={cn(
-            index === shown
-              ? "translate-x-0 transition-transform duration-[560ms] ease-kv"
-              : index === leaving
-                ? "-translate-x-full transition-transform duration-[560ms] ease-kv"
-                : "translate-x-full",
+            "transition-transform duration-[560ms] ease-kv",
+            index === current ? "translate-x-0" : index < current ? "-translate-x-full" : "translate-x-full",
           )}
         />
       ))}

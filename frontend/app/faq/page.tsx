@@ -11,7 +11,7 @@ import { ART } from "@/lib/art";
 export const metadata: Metadata = {
   title: "Frequently asked questions",
   description:
-    "Answers about the Karevo ID: who adds your records, how sharing works, how your data is kept safe and what it costs.",
+    "Answers about K-ID and Karevo Technologies: who adds your records, how sharing works, how your records are kept safe and what it costs.",
   alternates: { canonical: "/faq" },
 };
 
@@ -35,7 +35,7 @@ export default function FaqPage() {
       />
       <PageIntro
         title="Frequently asked questions"
-        lead="Everything you need to know about the Karevo ID. Can't find your answer? Talk to us."
+        lead="Everything you need to know about K-ID. Can't find your answer? Talk to us."
         art={ART["icon-key"]}
       />
 

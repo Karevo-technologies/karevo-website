@@ -551,6 +551,48 @@
   }
 }
 
+/* The home hero and the K-ID section share one iPhone (components/home/hero.tsx).
+   --ps is how much it is scaled, smaller on short windows so the whole phone
+   fits; --pw and --ph are its scaled size; --pt is where it rests on screen
+   while the page moves: centred, and on laptops below the site header. */
+.kv-ride {
+  --ps: 0.7;
+  --pw: calc(314px * var(--ps));
+  --ph: calc(658px * var(--ps));
+  --pt: max(24px, calc((100svh - var(--ph)) / 2));
+}
+@media (min-height: 700px) {
+  .kv-ride { --ps: 0.78; }
+}
+@media (min-height: 800px) {
+  .kv-ride { --ps: 0.86; }
+}
+@media (min-width: 768px) {
+  .kv-ride { --ps: 0.8; --pt: max(88px, calc((100svh - var(--ph)) / 2)); }
+}
+@media (min-width: 768px) and (min-height: 740px) {
+  .kv-ride { --ps: 0.9; }
+}
+@media (min-width: 768px) and (min-height: 840px) {
+  .kv-ride { --ps: 1; }
+}
+/* Size only: where each box sits (relative, absolute, sticky) is set on it. */
+.kv-phone-box {
+  width: var(--pw);
+  height: var(--ph);
+}
+.kv-phone {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: scale(var(--ps));
+  transform-origin: 0 0;
+}
+/* While the phone rides the page, the two still phones only hold its places. */
+.kv-rider { display: none; }
+.kv-ride.is-riding .kv-rider { display: block; }
+.kv-ride.is-riding .kv-still { visibility: hidden; }
+
 /* Tinted cards (components/tint-cards.tsx). On phones they pin one over
    another; each card's object swings in as the card arrives, then drifts. */
 .kv-stack-card {

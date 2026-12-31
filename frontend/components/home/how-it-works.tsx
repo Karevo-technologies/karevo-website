@@ -1,6 +1,6 @@
 "use client";
 
-// How Karevo works, as a record thread: a plum line runs through the four
+// How K-ID works, as a record thread: a plum line runs through the four
 // steps and draws itself as you scroll, carrying a record down with it
 // (your records follow you). When the line reaches a step, its marker lights
 // up and its 3D scene builds; scrolling back up undoes it. Each step's words
@@ -33,27 +33,27 @@ type Step = {
 const STEPS: Step[] = [
   {
     key: "id",
-    title: "Your ID: one profile for life",
-    body: "Sign up in minutes and get a health ID that belongs to you, not to any single hospital.",
+    title: "Get your K-ID",
+    body: "Sign up in a few minutes. Your K-ID is yours for life, and it is not tied to any one hospital.",
     tag: { variant: "success", icon: "check", label: "Ready in minutes" },
   },
   {
     key: "records",
-    title: "Records: everything in one place",
-    body: "Test results, prescriptions and visit notes are added to your profile by verified hospitals, clinics, labs and pharmacies.",
-    tag: { variant: "info", icon: "info", label: "Added by your clinic" },
+    title: "Your records come to you",
+    body: "When you visit a hospital, clinic, lab or pharmacy, they add your results, prescriptions and visit notes for you. Only places we have checked can do this.",
+    tag: { variant: "info", icon: "info", label: "Added by your hospital" },
   },
   {
     key: "access",
-    title: "Access: you hold the key",
-    body: "No clinic sees your file until you approve it. You choose what they see and for how long, and you can stop at any time.",
+    title: "You say who can look",
+    body: "No hospital sees your records until you say yes. You choose what they see and for how long, and you can stop it any time.",
     tag: { variant: "success", icon: "lock", label: "You approve every share" },
   },
   {
     key: "care",
-    title: "Prescriptions: always on record",
-    body: "Every prescription your doctor adds stays on your profile, so the next doctor or pharmacist knows what you take.",
-    tag: { variant: "info", icon: "pill", label: "Saved to your profile" },
+    title: "Your medicines, never forgotten",
+    body: "Every prescription stays on your K-ID, so your next doctor or pharmacist knows what you are taking.",
+    tag: { variant: "info", icon: "pill", label: "Saved to your K-ID" },
   },
 ];
 
@@ -135,9 +135,9 @@ export function HowItWorks() {
     <section id="how-it-works" className="py-20 md:py-[120px]">
       <Container>
         <SectionHeading
-          title="How Karevo works,"
+          title="How K-ID works,"
           accent="step by step"
-          lead="Four steps, and your records follow you through every one of them."
+          lead="Four simple steps, and your records follow you through all of them."
           className="mb-14 md:mb-20"
         />
 
@@ -199,10 +199,10 @@ export function HowItWorks() {
 
         <div className="mt-16 flex flex-wrap gap-4 pl-14 md:justify-center md:pl-0">
           <ButtonLink href={SIGNUP_URL} arrow>
-            Get started
+            Get your K-ID
           </ButtonLink>
-          <ButtonLink href="/features" variant="neutral">
-            Learn more
+          <ButtonLink href="/k-id" variant="neutral">
+            Learn about K-ID
           </ButtonLink>
         </div>
       </Container>

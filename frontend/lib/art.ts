@@ -1,6 +1,7 @@
 // The 3D art from the design system, with each file's real pixel size so
 // images keep their shape while they load. Use the scenes only in the
-// scroll story and on the features page.
+// scroll story and on the K-ID page. hero-rings is the two glowing rings from
+// the Figma hero background, cropped out of its flat plum (#530a39).
 
 const art = (name: string, width: number, height: number) =>
   ({ src: `/art/${name}.webp`, width, height }) as const;
@@ -17,6 +18,7 @@ export const ART = {
   "pebble-coral": art("pebble-coral", 326, 325),
   "pebble-plum": art("pebble-plum", 326, 325),
   "pebble-rose": art("pebble-rose", 326, 325),
+  "hero-rings": art("hero-rings", 409, 614),
 } as const;
 
 export type ArtImage = (typeof ART)[keyof typeof ART];

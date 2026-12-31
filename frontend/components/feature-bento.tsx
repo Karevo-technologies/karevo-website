@@ -63,7 +63,7 @@ export function FeatureBento() {
         />
       </Tile>
 
-      <Tile title="Every clinic, one timeline">
+      <Tile title="Every hospital, one list">
         {/* 52px apart: enough to show each card's title and date. */}
         {[
           { title: "Eye test", note: "1 Aug", inset: 54, top: 92 },
@@ -100,7 +100,7 @@ export function FeatureBento() {
 
       <ApproveTile play={play} reduce={reduce} />
 
-      <Tile title="Prescriptions in one place">
+      <Tile title="All your medicines in one place">
         <Image
           {...ART["icon-capsule"]}
           alt=""
@@ -142,7 +142,7 @@ function ApproveTile({ play, reduce }: { play: boolean; reduce: boolean }) {
   };
 
   return (
-    <Tile title="Approve in one tap">
+    <Tile title="Say yes in one tap">
       <div className={cn(MINI, "inset-x-9 top-32 grid gap-3")}>
         <div>
           City Lab wants access<small className={SMALL}>Blood tests only, 24 hours</small>
@@ -198,7 +198,7 @@ function TimeLimitTile() {
   const lit = Math.round((hours / HOURS) * TICKS.length);
 
   return (
-    <Tile title="Sharing that ends on time">
+    <Tile title="Sharing that stops on time">
       <svg
         viewBox="0 0 300 160"
         className="absolute bottom-[-6px] left-1/2 w-[300px] -translate-x-1/2"
