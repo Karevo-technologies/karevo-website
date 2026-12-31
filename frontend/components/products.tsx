@@ -1,5 +1,5 @@
-// What Karevo Technologies makes: K-ID now, the Karevo API later, and more on
-// the way. Each card has one 3D object from its world (rose for identity,
+// What Karevo Technologies makes: K-ID now, the Karevo API in version 2
+// (v2), and more on the way. Each card has one 3D object from its world (rose for identity,
 // peach for records, sand for time) and a tag that says where it stands.
 
 import Image from "next/image";
@@ -32,8 +32,8 @@ const PRODUCTS: Product[] = [
   },
   {
     name: "Karevo API",
-    tag: { variant: "info", icon: "clock", label: "Coming later" },
-    body: "For hospitals, labs and health apps. It will connect their systems to K-ID, so records can move between them safely, and only when the patient says yes.",
+    tag: { variant: "info", icon: "repeat", label: "v2" },
+    body: "Existing hospital software (EHRs), telemedicine apps and insurers verify a K\u2011ID, request records with consent and send new records back, without leaving their own product.",
     art: ART["icon-folder"],
     tint: "bg-tint-peach",
   },

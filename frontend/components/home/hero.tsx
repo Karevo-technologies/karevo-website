@@ -1,24 +1,19 @@
 "use client";
 
-// The top of the home page: the hero, and the K-ID section after it, share one
-// iPhone. In the hero it stands on the right (under the words on phones), in
-// front of the two glowing rings from the Figma background (flat #530a39 with
-// the rings cropped out, see lib/art.ts). As the page
-// scrolls, the phone stays where it is on screen while the hero moves away.
-// The K-ID card comes up behind it, the phone sinks into the card, and its
-// screen swipes from Home to Records as it lands. From then on it moves with
-// the card. Scrolling back up plays it backwards.
+// The top of the home page: the hero, and the K-ID section after it, joined by
+// the phone hand-off from the motion guide (30 December 2026).
 //
-// How: the phone sits in an invisible lane that runs from its place in the
-// hero down to its place in the card, and is sticky inside it, so the browser
-// itself holds it on screen and lets it go at the card. The lane is measured
-// on load and when the layout changes, never on a scroll frame. The scroll job
-// only works out where the card's bottom edge is, to hide the part of the
-// phone below it, and when to change the screen.
+// The hero is the flat plum from the Figma background, with its two glowing
+// rings behind the phone (see lib/art.ts). As the page scrolls, the phone
+// moves slower than the page, so the hero seems to slide past behind it. It
+// lands 36px inside the K-ID section's plum tile, then scrolls away with it,
+// cropped by the tile's bottom edge. Its speed is worked out so it lands
+// while the tile is on screen, and never goes above 0.32 of the page speed.
+// On phones, once it lands, it slides down out of sight, changes to the
+// Records screen and comes back up; scrolling back up reverses that.
 //
-// Before that runs (the first paint) and with less motion asked for, there is
-// no lane: one phone stands in the hero on Home and one in the card on
-// Records, both still.
+// With less motion asked for, the phone stays in the hero and the tile shows
+// its own still phone.
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
@@ -31,6 +26,11 @@ import { Icon } from "../icons";
 import { Reveal } from "../reveal";
 import { PhoneMock, type AppShot } from "./phone-mock";
 
+const FASTEST = 0.32; // the most the phone moves for each pixel scrolled
+const REST = 40; // where the tile's top is on screen when the phone lands
+const INSET = 36; // gap between the tile's top and the landed phone
+const SWAP_HALF = 500; // ms: down out of sight, then back up with the other screen
+
 const POINTS = [
   "Test results, prescriptions and visit notes",
   "Added by the hospital or lab that saw you",
@@ -38,91 +38,120 @@ const POINTS = [
   "Nobody else sees them unless you say yes",
 ];
 
-// The screen starts changing this far before the phone lands, so the swipe
-// finishes as it lands.
-const SWAP_EARLY = 140;
-
 export function Hero() {
   const calm = useCalm();
-  const stage = useRef<HTMLDivElement>(null);
-  const slot = useRef<HTMLDivElement>(null);
-  const card = useRef<HTMLDivElement>(null);
-  const dock = useRef<HTMLDivElement>(null);
-  const lane = useRef<HTMLDivElement>(null);
-  const rider = useRef<HTMLDivElement>(null);
+  const hand = useRef<HTMLDivElement>(null);
+  const phone = useRef<HTMLDivElement>(null);
+  const inner = useRef<HTMLDivElement>(null);
+  const tile = useRef<HTMLDivElement>(null);
   const [shot, setShot] = useState<AppShot>("home");
 
   useEffect(() => {
-    const el = stage.current;
-    const from = slot.current;
-    const to = dock.current;
-    const box = card.current;
-    const path = lane.current;
-    const phone = rider.current;
-    if (calm || !el || !from || !to || !box || !path || !phone) return;
+    const handEl = hand.current;
+    const phoneEl = phone.current;
+    const innerEl = inner.current;
+    const tileEl = tile.current;
+    if (calm || !handEl || !phoneEl || !innerEl || !tileEl) return;
 
-    // Page positions, measured on load and when the layout changes.
-    let slotTop = 0;
-    let dockTop = 0;
-    let cardBottom = 0;
+    const small = window.matchMedia("(max-width: 49.99rem)");
+    let handTop = 0; // page position of the hero and K-ID section together
+    let slotTop = 0; // the phone's resting top, measured from there
     let height = 0;
-    // Where the phone rests on screen while the page moves (its sticky top).
-    let rest = 0;
+    let tileBottom = 0;
+    let land = 0;
+    let speed = 0;
+    let y = 0;
     let shown: AppShot = "home";
+    let wanted: AppShot = "home";
+    let swapping = false;
+    let alive = true;
+    const running: Animation[] = [];
 
+    // On load, after fonts load and when the layout changes: never on a scroll frame.
     const measure = () => {
-      const y = window.scrollY;
-      const s = el.getBoundingClientRect();
-      const a = from.getBoundingClientRect();
-      const b = to.getBoundingClientRect();
-      slotTop = a.top + y;
-      dockTop = b.top + y;
-      cardBottom = box.getBoundingClientRect().bottom + y;
-      height = a.height;
-      path.style.top = `${a.top - s.top}px`;
-      path.style.left = `${a.left - s.left}px`;
-      path.style.width = `${a.width}px`;
-      path.style.height = `${b.bottom - a.top}px`;
-      rest = Number.parseFloat(getComputedStyle(phone).top) || 0;
+      const box = handEl.getBoundingClientRect();
+      const phoneBox = phoneEl.getBoundingClientRect();
+      const tileBox = tileEl.getBoundingClientRect();
+      handTop = box.top + window.scrollY;
+      slotTop = phoneBox.top - y - box.top;
+      height = phoneBox.height;
+      const tileTop = tileBox.top - box.top;
+      tileBottom = tileBox.bottom - box.top;
+      land = tileTop + INSET - slotTop;
+      speed = Math.max(0, Math.min(FASTEST, (slotTop - REST - INSET) / (tileTop - REST)));
     };
 
-    const job = () => {
-      const y = window.scrollY;
-      const natural = slotTop - y;
-      const top = natural >= rest ? natural : Math.min(rest, dockTop - y);
-      // The part of the phone below the card's bottom edge is hidden, as if
-      // it had slipped into the card.
-      const hidden = Math.max(0, top + height - (cardBottom - y));
-      phone.style.clipPath = hidden > 0 ? `inset(-80px -80px ${hidden.toFixed(1)}px -80px)` : "";
-      const next: AppShot = dockTop - y <= rest + SWAP_EARLY ? "records" : "home";
-      if (next !== shown) {
-        shown = next;
-        setShot(next);
+    const swap = async () => {
+      swapping = true;
+      // Far enough to drop below the tile's bottom edge, which hides it.
+      const drop = Math.max(160, tileBottom - (slotTop + y));
+      const down = innerEl.animate([{ transform: "translateY(0)" }, { transform: `translateY(${drop}px)` }], {
+        duration: SWAP_HALF,
+        easing: "cubic-bezier(0.6, 0, 0.9, 0.4)",
+        fill: "forwards",
+      });
+      running.push(down);
+      await down.finished.catch(() => {});
+      if (!alive) return;
+      shown = wanted;
+      setShot(shown);
+      const up = innerEl.animate([{ transform: `translateY(${drop}px)` }, { transform: "translateY(0)" }], {
+        duration: SWAP_HALF,
+        easing: "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        fill: "forwards",
+      });
+      running.push(up);
+      await up.finished.catch(() => {});
+      if (!alive) return;
+      down.cancel();
+      up.cancel();
+      running.length = 0;
+      swapping = false;
+      if (wanted !== shown) void swap();
+    };
+
+    const apply = () => {
+      const scrolled = Math.max(0, window.scrollY - handTop);
+      y = Math.min(land, scrolled * (1 - speed));
+      phoneEl.style.transform = `translate3d(0, ${y}px, 0)`;
+      // Nothing shows below the tile's bottom edge (a negative inset reaches down to it).
+      const cut = slotTop + y + height - tileBottom;
+      phoneEl.style.clipPath = `inset(-80px -50vw ${cut}px -50vw)`;
+
+      wanted = small.matches && y >= land - 1 ? "records" : "home";
+      if (wanted === shown || swapping) return;
+      if (small.matches) void swap();
+      else {
+        shown = wanted;
+        setShot(shown);
       }
     };
 
-    el.classList.add("is-riding");
-    measure();
-    const observer = new ResizeObserver(() => {
+    const remeasure = () => {
       measure();
-      job();
-    });
-    observer.observe(el);
-    observer.observe(document.body);
-    const stop = onScroll(job);
+      apply();
+    };
+    remeasure();
+    const observer = new ResizeObserver(remeasure);
+    observer.observe(handEl);
+    document.fonts?.ready.then(() => alive && remeasure());
+    const stop = onScroll(apply);
+
     return () => {
+      alive = false;
       stop();
       observer.disconnect();
-      el.classList.remove("is-riding");
-      phone.style.clipPath = "";
+      running.forEach((animation) => animation.cancel());
+      phoneEl.style.transform = "";
+      phoneEl.style.clipPath = "";
     };
   }, [calm]);
 
   return (
-    <div ref={stage} className="kv-ride relative">
+    <div ref={hand} className="kv-hand relative">
       <section className="on-hero relative z-10 overflow-x-clip bg-[#530a39] text-on-hero">
-        <div className="mx-auto grid max-w-[1248px] gap-10 px-5 pb-14 pt-[112px] md:min-h-[calc(var(--pt)_+_var(--ph)_+_56px)] md:grid-cols-[1.25fr_1fr] md:items-start md:px-6 md:pb-0 md:pt-0">
-          <div className="relative z-10 md:self-center md:py-24">
+        <div className="mx-auto grid max-w-[1248px] gap-6 px-5 pt-[112px] md:min-h-[740px] md:grid-cols-[1.25fr_1fr] md:items-center md:gap-10 md:px-6 md:pt-24">
+          <div className="relative z-10 md:pb-20">
             <Reveal i={0}>
               <span className="inline-flex h-9 items-center gap-2 rounded-full bg-pill-on-hero px-4 text-[14px] font-semibold leading-5 text-white">
                 <i className="size-2 rounded-full bg-rose-300" aria-hidden="true" />
@@ -150,25 +179,32 @@ export function Hero() {
             </Reveal>
           </div>
 
-          <div className="flex justify-center">
-            <div ref={slot} className="kv-phone-box relative md:mt-[var(--pt)]">
+          {/* The phone starts here and overhangs the hero's bottom edge. The
+              rings stay in the hero, cropped at its bottom edge. */}
+          <div className="relative h-[calc(var(--ph)*0.55)] md:h-auto md:self-stretch">
+            <div aria-hidden="true" className="pointer-events-none absolute -inset-x-[50vw] -top-[400px] bottom-0 overflow-hidden">
               <Image
                 {...ART["hero-rings"]}
                 alt=""
                 priority
-                className="pointer-events-none absolute left-1/2 top-[calc(var(--ph)*-0.13)] w-[calc(var(--pw)*1.5)] max-w-none -translate-x-[56%] select-none"
+                className="absolute left-1/2 top-[calc(408px_-_var(--ph)*0.13)] w-[calc(var(--pw)*1.5)] max-w-none -translate-x-[56%] select-none md:top-[calc(520px_-_var(--ph)*0.13)]"
               />
-              <div className="kv-still absolute inset-0">
-                <Reveal i={4} className="absolute inset-0">
-                  <PhoneMock priority className="kv-phone" />
-                </Reveal>
-              </div>
+            </div>
+            <div
+              ref={phone}
+              className="kv-phone-box absolute left-1/2 top-2 z-20 ml-[calc(var(--pw)*-0.5)] will-change-transform md:top-[120px]"
+            >
+              <Reveal i={4} className="absolute inset-0">
+                <div ref={inner} className="absolute inset-0">
+                  <PhoneMock show={calm ? "home" : shot} priority className="kv-phone" />
+                </div>
+              </Reveal>
             </div>
           </div>
         </div>
       </section>
 
-      <section id="k-id" className="py-20 md:py-[120px]">
+      <section id="k-id" className="relative py-20 md:py-[120px]">
         <div className="mx-auto grid max-w-[1248px] items-center gap-10 px-5 md:grid-cols-[1.25fr_1fr] md:px-6">
           <div className="grid justify-items-start gap-6">
             <Reveal inView>
@@ -205,34 +241,24 @@ export function Hero() {
             </Reveal>
           </div>
 
-          {/* The same plum and rings as the hero, so the phone lands somewhere
-              it belongs. */}
+          {/* The phone lands here; on phones the tile comes first, so the phone
+              never covers the words. The same plum and rings as the hero. With
+              less motion it has its own still phone. */}
           <div
-            ref={card}
-            className="relative order-first h-[calc(var(--ph)*0.8_+_48px)] overflow-hidden rounded-xl bg-[#530a39] md:order-none"
+            ref={tile}
+            className="relative order-first h-[calc(var(--ph)*0.82_+_36px)] overflow-hidden rounded-xl bg-[#530a39] md:order-none"
           >
             <Image
               {...ART["hero-rings"]}
               alt=""
-              className="pointer-events-none absolute left-1/2 top-[calc(48px_-_var(--ph)*0.13)] w-[calc(var(--pw)*1.5)] max-w-none -translate-x-[56%] select-none"
+              className="pointer-events-none absolute left-1/2 top-[calc(36px_-_var(--ph)*0.13)] w-[calc(var(--pw)*1.5)] max-w-none -translate-x-[56%] select-none"
             />
-            <div ref={dock} className="kv-phone-box absolute left-1/2 top-12 -translate-x-1/2">
-              <div className="kv-still absolute inset-0">
-                <PhoneMock show="records" className="kv-phone" />
-              </div>
+            <div className="kv-phone-box absolute left-1/2 top-9 ml-[calc(var(--pw)*-0.5)] hidden motion-reduce:block">
+              <PhoneMock show="records" className="kv-phone" />
             </div>
           </div>
         </div>
       </section>
-
-      {/* The phone that rides the page, from the hero into the card. */}
-      <div ref={lane} className="kv-rider pointer-events-none absolute z-20">
-        <div ref={rider} className="kv-phone-box sticky top-[var(--pt)]">
-          <Reveal i={4} className="absolute inset-0">
-            <PhoneMock show={shot} priority className="kv-phone" />
-          </Reveal>
-        </div>
-      </div>
     </div>
   );
 }
