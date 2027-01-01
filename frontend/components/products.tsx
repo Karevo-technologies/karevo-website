@@ -9,7 +9,6 @@ import { cn } from "@/lib/cn";
 import { WHATSAPP_URL } from "@/lib/site";
 import { Icon, type IconName } from "./icons";
 import { SectionHeading } from "./layout";
-import { Reveal } from "./reveal";
 import { StatusTag, type TagVariant } from "./status-tag";
 
 type Product = {
@@ -57,8 +56,8 @@ export function Products({ className }: { className?: string }) {
         className="mb-14"
       />
       <ul className="grid gap-5 md:grid-cols-3">
-        {PRODUCTS.map((product, index) => (
-          <Reveal as="li" inView i={index} key={product.name}>
+        {PRODUCTS.map((product) => (
+          <li key={product.name}>
             <div className={cn("relative flex h-full flex-col items-start gap-4 overflow-hidden rounded-xl p-8", product.tint)}>
               <Image {...product.art} alt="" className="mb-2 h-[104px] w-auto" />
               <StatusTag {...product.tag} />
@@ -75,7 +74,7 @@ export function Products({ className }: { className?: string }) {
                 </Link>
               ) : null}
             </div>
-          </Reveal>
+          </li>
         ))}
       </ul>
     </div>

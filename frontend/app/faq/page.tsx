@@ -4,7 +4,6 @@ import { CtaBand } from "@/components/cta-band";
 import { FaqAccordion } from "@/components/faq-accordion";
 import { Container } from "@/components/layout";
 import { PageIntro } from "@/components/page-intro";
-import { Reveal } from "@/components/reveal";
 import { FAQS } from "@/lib/faqs";
 import { ART } from "@/lib/art";
 
@@ -41,10 +40,10 @@ export default function FaqPage() {
 
       <section className="pb-20 md:pb-[120px]">
         <Container className="grid gap-12 md:grid-cols-[1.6fr_1fr] md:gap-20">
-          <Reveal inView>
+          <div>
             <FaqAccordion items={FAQS} />
-          </Reveal>
-          <Reveal inView i={1}>
+          </div>
+          <div>
             <aside className="grid gap-4 rounded-xl bg-tint-rose p-8">
               <h2 className="font-display text-[24px] font-bold leading-8">Still have a question?</h2>
               <p className="text-ink-muted">
@@ -57,7 +56,7 @@ export default function FaqPage() {
                 </ButtonLink>
               </div>
             </aside>
-          </Reveal>
+          </div>
         </Container>
       </section>
 

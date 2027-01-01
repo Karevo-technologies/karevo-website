@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
-import { Curtain, CurtainScript } from "@/components/curtain";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { SmoothScroll } from "@/components/smooth-scroll";
@@ -66,13 +65,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     >
       <body>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
-        <Curtain />
+        {/* Without scripts the story can't follow the scroll: show its four topics one under another. */}
         <noscript>
-          <style>
-            {
-              "[data-reveal],.kv-stack-art,.kv-room.is-now .kv-layer{opacity:1!important;transform:none!important;filter:none!important}"
-            }
-          </style>
+          <style>{".kv-pinned{display:none!important}.kv-stacked{display:block!important}"}</style>
         </noscript>
         <a
           href="#main"
@@ -84,7 +79,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <main id="main">{children}</main>
         <SiteFooter />
         <SmoothScroll />
-        <CurtainScript />
       </body>
     </html>
   );

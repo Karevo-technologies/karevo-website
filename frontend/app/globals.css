@@ -59,11 +59,11 @@
   --info-soft: #e7f0fa;
   --kv-shadow-float: 0 12px 32px rgba(83, 10, 57, 0.12);
 
-  /* Timing, from the motion guide (30 December 2026). */
+  /* Timing, from the motion guide v2 (31 December 2026). */
   --time-fast: 120ms;
   --time-base: 240ms;
   --time-slow: 600ms;
-  --time-room: 160ms;
+  --time-room: 180ms;
   --time-clear: 320ms;
   --time-build: 700ms;
   --time-count: 2000ms;
@@ -296,43 +296,36 @@
   filter: none !important;
 }
 
-/* The loading screen (components/curtain.tsx): flat plum, lifted by a script
-   as soon as the fonts and hero art are ready, and by itself at 500ms. */
-#kv-curtain {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  background: var(--plum-900);
-  pointer-events: none;
-  animation: kv-curtain-out var(--time-base) linear 500ms forwards;
+/* The first screen rises in once, as the page loads (components/reveal.tsx):
+   up 28px from a slight blur, 90ms between items. Plain CSS, so it never
+   waits for scripts. Nothing further down is hidden waiting to be revealed. */
+.kv-rise {
+  animation: kv-rise var(--time-slow) var(--ease-out) calc(var(--i, 0) * 90ms) both;
 }
-#kv-curtain.is-up {
-  animation: none;
-  opacity: 0;
-  transition: opacity var(--time-base) linear;
-}
-@keyframes kv-curtain-out {
-  to {
+@keyframes kv-rise {
+  from {
     opacity: 0;
-    visibility: hidden;
+    transform: translateY(28px);
+    filter: blur(8px);
   }
 }
-.kv-seen #kv-curtain {
-  display: none;
+
+/* The home page is plum behind its hero from the first frame, so it never
+   flashes white, and nobody waits on a loading screen. */
+html:has(.kv-hand) {
+  background: var(--plum-900);
 }
 
 /* Scroll story (components/home/scroll-story.tsx) and the scenes on the K-ID
-   page (components/scene.tsx). A room is one topic's coloured space; its
-   scene is a stack of see-through layers. The script adds .is-now to the
-   topic on screen and .is-build while its scene should stand; CSS does all
-   the timing. */
+   page (components/scene.tsx), from the motion guide v2. A room is one
+   topic's coloured space. The new room fades in (180ms) over the old one,
+   which stays solid underneath until then, so the page never shows through. */
 .kv-room {
   position: absolute;
   inset: 0;
   z-index: 0;
   opacity: 0;
   background: linear-gradient(to bottom, var(--from), var(--to));
-  /* The old room stays until the new one has faded in over it. */
   transition: opacity 0s linear var(--time-room);
 }
 .kv-room.is-now {
@@ -344,55 +337,79 @@
   position: absolute;
   inset: 0;
 }
-.kv-layer {
+/* Each layer's state is on its span (.kv-part); the picture inside (.kv-art)
+   floats. Transitions, not keyframes, so a scene can turn back halfway.
+   Waiting: every part hidden, ready to build. */
+.kv-part {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
   transform-origin: var(--origin, 50% 50%);
-  transition:
-    transform var(--time-clear) var(--ease-in),
-    opacity 200ms linear;
-  will-change: transform;
-}
-/* Hidden, and how each layer leaves. */
-.kv-layer-stage {
-  transform: translateY(62%);
-}
-.kv-layer-main {
-  transform: translateY(-105%) rotate(14deg);
-}
-.kv-layer-help {
-  transform: scale(0);
-  opacity: 0;
-}
-/* Built: the platform rises, the main object grows and turns upright, the
-   helpers pop out where they sit; then everything floats. */
-.kv-room.is-build .kv-layer {
-  transform: none;
-  opacity: 1;
-  transition:
-    transform var(--time-build) var(--ease-out) 180ms,
-    opacity 200ms linear;
-}
-.kv-room.is-build .kv-layer-main {
-  animation:
-    kv-enter 800ms var(--ease-out) 420ms backwards,
-    kv-hover var(--time-float) var(--ease-in-out) 1220ms infinite alternate;
-}
-.kv-room.is-build .kv-layer-help {
-  transition-delay: 620ms;
-  animation: kv-hover 5200ms var(--ease-in-out) 1400ms infinite alternate-reverse;
-}
-/* A room that is not on screen shows no scene, so two never show at once. */
-.kv-room:not(.is-now) .kv-layer {
-  opacity: 0;
   transition: none;
 }
-@keyframes kv-enter {
-  from {
-    transform: translateY(12%) scale(0.2) rotate(-50deg);
-    opacity: 0;
-  }
-  30% {
-    opacity: 1;
-  }
+.kv-part-stage {
+  transform: translateY(70%);
+}
+.kv-part-main {
+  transform: perspective(1200px) translateY(0) rotateY(110deg) scale(0.15);
+  backface-visibility: hidden;
+}
+.kv-part-help {
+  transform: scale(0);
+}
+/* Built: the platform rises at once (700ms), the main object grows and turns
+   to face you (900ms, after 260ms), the helpers pop out (after 420ms and
+   520ms). */
+.is-built .kv-part {
+  opacity: 1;
+  transform: none;
+  transition:
+    transform 500ms var(--ease-out) 420ms,
+    opacity 200ms linear 420ms;
+}
+.is-built .kv-part-stage {
+  transition:
+    transform var(--time-build) var(--ease-out),
+    opacity 240ms linear;
+}
+.is-built .kv-part-main {
+  transform: perspective(1200px) translateY(0) rotateY(0deg) scale(1);
+  transition:
+    transform 900ms var(--ease-out) 260ms,
+    opacity 300ms linear 260ms;
+}
+.is-built .kv-part-help-b {
+  transition-delay: 520ms;
+}
+/* Gone (320ms): the platform drops back down, the main object flies up and
+   out, the helpers shrink away. */
+.is-gone .kv-part {
+  opacity: 0;
+  transition:
+    transform var(--time-clear) var(--ease-in),
+    opacity var(--time-clear) linear;
+}
+.is-gone .kv-part-stage {
+  transform: translateY(70%);
+}
+.is-gone .kv-part-main {
+  transform: perspective(1200px) translateY(-90%) rotateY(0deg) scale(0.8);
+}
+.is-gone .kv-part-help {
+  transform: scale(0);
+}
+/* The endless float, on the pictures; it rests while its room is hidden. */
+.kv-part-main .kv-art,
+.kv-part-help .kv-art {
+  transform-origin: var(--origin, 50% 50%);
+  animation: kv-hover var(--time-float) var(--ease-in-out) infinite alternate;
+}
+.kv-part-help .kv-art {
+  animation-duration: 5200ms;
+  animation-direction: alternate-reverse;
+}
+.kv-room:not(.is-now) .kv-art {
+  animation-play-state: paused;
 }
 @keyframes kv-hover {
   from {
@@ -412,10 +429,10 @@
   width: 52px;
   background: var(--line);
 }
-/* Phones: the scene sits in the bottom half of the card, and the buttons
-   take the room's colours. */
+/* Phones: the scene sits in the bottom half of the card, and each topic's
+   buttons take its room's colours (white ones in the plum room). */
 @media (width < 50rem) {
-  [data-room] .kv-scene {
+  .kv-stage .kv-scene {
     inset: auto 0 0;
     margin-inline: auto;
     aspect-ratio: 1;
@@ -431,11 +448,11 @@
     background: rgb(255 255 255 / 0.7);
     color: var(--plum-950);
   }
-  [data-room="dark"] .kv-story-main {
+  .kv-dark .kv-story-main {
     background: #fff;
     color: var(--plum-900);
   }
-  [data-room="dark"] .kv-story-alt {
+  .kv-dark .kv-story-alt {
     background: var(--plum-950);
     color: #fff;
   }
@@ -565,21 +582,13 @@
 }
 
 /* Tinted cards (components/tint-cards.tsx). On phones they pin one over
-   another; each card's object swings in as the card arrives, then drifts. */
+   another as you scroll; each card's object is there from the start and
+   floats. */
 .kv-stack-card {
   transform-origin: 50% 0;
 }
 .kv-stack-art {
-  opacity: 0;
-  transform: translateY(14px) rotate(-14deg) scale(0.7);
-  transition:
-    opacity 260ms linear,
-    transform 720ms var(--ease-out);
-}
-.is-in .kv-stack-art {
-  opacity: 1;
-  transform: none;
-  animation: kv-drift 4400ms var(--ease-in-out) 800ms infinite alternate;
+  animation: kv-drift 4400ms var(--ease-in-out) infinite alternate;
 }
 @keyframes kv-drift {
   to {
@@ -593,25 +602,14 @@
 }
 
 /* With less motion asked for, nothing floats, loops or rises, and every
-   scene and card is shown complete. */
+   scene is shown complete. */
 @media (prefers-reduced-motion: reduce) {
-  #kv-curtain {
-    display: none;
-  }
-  .kv-room.is-now .kv-layer,
-  .kv-stack-art {
-    opacity: 1 !important;
-    transform: none !important;
-    animation: none !important;
-  }
+  .kv-rise,
+  .kv-art,
+  .kv-stack-art,
   .kv-desk::after,
   .kv-float {
     animation: none !important;
-  }
-  [data-reveal] {
-    opacity: 1 !important;
-    transform: none !important;
-    filter: none !important;
   }
   *,
   *::before,

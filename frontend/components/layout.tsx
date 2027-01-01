@@ -44,8 +44,9 @@ export function SectionHeading({
   className?: string;
 }) {
   const Heading = level === 1 ? "h1" : "h2";
-  return (
-    <Reveal inView={level === 2} className={cn("grid max-w-[760px] gap-4", className)}>
+  const box = cn("grid max-w-[760px] gap-4", className);
+  const content = (
+    <>
       <Heading className="type-h2 md:type-h1">
         {title}
         {accent ? (
@@ -56,6 +57,8 @@ export function SectionHeading({
         ) : null}
       </Heading>
       {lead ? <p className="type-lead-sm max-w-[640px] text-ink-muted">{lead}</p> : null}
-    </Reveal>
+    </>
   );
+  // A page's own heading rises in with the first screen; section headings are simply there.
+  return level === 1 ? <Reveal className={box}>{content}</Reveal> : <div className={box}>{content}</div>;
 }
