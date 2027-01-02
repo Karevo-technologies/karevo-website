@@ -15,7 +15,7 @@ export default function PrivacyPolicyPage() {
   return (
     <LegalPage
       title="Privacy policy"
-      updated="30 December 2026"
+      updated="2 January 2027"
       intro={
         <p>
           Karevo keeps your health records in one place and lets you decide who sees them. This policy explains what we
@@ -204,7 +204,7 @@ export default function PrivacyPolicyPage() {
           <li>Vercel hosts this website, the Karevo app and the dashboard for organisations.</li>
           <li>Render runs the Karevo server, and Neon runs our database.</li>
           <li>Resend sends our emails.</li>
-          <li>Supabase stores the messages sent through this website&apos;s contact form.</li>
+          <li>Slack, the team chat we use, receives the messages sent through this website&apos;s contact form.</li>
           <li>Google handles the sign-in step if you choose to sign in with Google.</li>
           <li>
             The push service of your browser&apos;s maker (such as Google, Apple, Mozilla or Microsoft) delivers push
