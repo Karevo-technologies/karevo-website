@@ -16,8 +16,8 @@ function appUrl(phase: string) {
 export default function config(phase: string): NextConfig {
   return {
     env: { KAREVO_APP_URL: appUrl(phase) },
-    // The repo root has its own package.json for the Supabase functions;
-    // this folder is the website.
+    // This folder is the website: keep Turbopack from treating the repo
+    // root, or a stray lockfile above it, as the project.
     turbopack: { root: __dirname },
     // The 3D art is already small WebP, so it is served as is.
     images: { unoptimized: true },

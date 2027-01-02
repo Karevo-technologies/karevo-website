@@ -1,9 +1,8 @@
-// Saves a contact form message to the contact_messages table in Supabase,
-// the same table the old website wrote to. A database hook there passes
-// each new message on to Slack.
+// Passes a contact form message to the team's Slack channel through a Slack
+// incoming webhook. Nothing is stored on the website itself.
 //
-// Needs SUPABASE_URL and SUPABASE_ANON_KEY (the old VITE_ names also work)
-// set on the server. The key is only used here; it never reaches the page.
+// Needs SLACK_WEBHOOK_URL set on the server (see .env.example). The address
+// works like a password: it is only used here and never reaches the page.
 
 import { NextResponse } from "next/server";
 import { checkContact, type ContactInput } from "@/lib/contact";
@@ -11,6 +10,45 @@ import { checkContact, type ContactInput } from "@/lib/contact";
 function field(body: Record<string, unknown>, key: string): string {
   const value = body[key];
   return typeof value === "string" ? value : "";
+}
+
+// Slack reads <, > and & as control characters (links, @channel and the
+// like), so anything a visitor typed is escaped where Slack formats text.
+// Everywhere else it goes in as plain text, which Slack never formats.
+function escapeForSlack(text: string) {
+  return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+// One Slack text block holds up to 3000 characters; a message can be 5000.
+// Counts the way the form's limit does, and never splits an emoji in two.
+function chunks(text: string, size = 2900) {
+  const parts: string[] = [];
+  let part = "";
+  for (const char of text) {
+    if (part.length + char.length > size) {
+      parts.push(part);
+      part = "";
+    }
+    part += char;
+  }
+  if (part) parts.push(part);
+  return parts;
+}
+
+function plain(text: string) {
+  return { type: "plain_text", text, emoji: false };
+}
+
+function slackMessage({ name, email, message }: ContactInput) {
+  return {
+    text: `New message from the website: ${escapeForSlack(name)}`,
+    blocks: [
+      { type: "header", text: { type: "plain_text", text: "New message from the website" } },
+      { type: "section", fields: [plain(`Name: ${name}`), plain(`Email: ${email}`)] },
+      ...chunks(message).map((part) => ({ type: "section", text: plain(part) })),
+      { type: "context", elements: [plain("Sent with the contact form on www.karevo.id. Reply by email.")] },
+    ],
+  };
 }
 
 export async function POST(request: Request) {
@@ -39,10 +77,9 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Check the highlighted fields.", errors }, { status: 422 });
   }
 
-  const url = (process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || "").replace(/\/+$/, "");
-  const key = process.env.SUPABASE_ANON_KEY || process.env.VITE_SUPABASE_ANON_KEY || "";
-  if (!url || !key) {
-    console.error("Contact form: SUPABASE_URL or SUPABASE_ANON_KEY is not set.");
+  const webhook = (process.env.SLACK_WEBHOOK_URL || "").trim();
+  if (!webhook) {
+    console.error("Contact form: SLACK_WEBHOOK_URL is not set.");
     return NextResponse.json(
       { error: "Our message form isn't available right now. Please call us or message us on WhatsApp." },
       { status: 503 },
@@ -50,25 +87,20 @@ export async function POST(request: Request) {
   }
 
   try {
-    const response = await fetch(`${url}/rest/v1/contact_messages`, {
+    const response = await fetch(webhook, {
       method: "POST",
-      headers: {
-        apikey: key,
-        Authorization: `Bearer ${key}`,
-        "Content-Type": "application/json",
-        Prefer: "return=minimal",
-      },
-      body: JSON.stringify({
-        name: input.name.trim(),
-        email: input.email.trim(),
-        message: input.message.trim(),
-      }),
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(
+        slackMessage({ name: input.name.trim(), email: input.email.trim(), message: input.message.trim() }),
+      ),
       cache: "no-store",
       signal: AbortSignal.timeout(10_000),
     });
     if (!response.ok) {
-      console.error(`Contact form: Supabase answered ${response.status}.`);
-      throw new Error("save failed");
+      // Slack answers with a short reason, such as invalid_blocks or no_service.
+      const reason = (await response.text().catch(() => "")).slice(0, 100);
+      console.error(`Contact form: Slack answered ${response.status} ${reason}`.trim());
+      throw new Error("send failed");
     }
   } catch {
     return NextResponse.json(
